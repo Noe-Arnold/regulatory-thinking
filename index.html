@@ -411,8 +411,29 @@
             </nav>
           </div>
 
-          <!-- SINGLE BOTTOM-RIGHT SOUND & FULLSCREEN ICON CONTROLS -->
+          <!-- VIRTUAL CURSOR FOR AUTOMATED DEMO & REEL RECORDING -->
+          <div id="demo-cursor" class="demo-cursor hidden" aria-hidden="true"></div>
+
+          <!-- SINGLE BOTTOM-RIGHT DEMO, SOUND & FULLSCREEN CONTROLS -->
           <div class="shell-corner-controls">
+            <button type="button" class="corner-demo-btn" id="btn-demo" title="Auto-Play Demo" aria-expanded="false">
+              <svg id="icon-demo-play" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              <svg id="icon-demo-stop" class="hidden" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+              <span id="demo-btn-label">DEMO</span>
+            </button>
+
+            <div id="demo-menu" class="demo-popover hidden" role="menu" aria-label="Select Demo Mode">
+              <div class="demo-popover-head">AUTO-PLAY DEMO</div>
+              <button type="button" class="demo-opt-btn" data-demo-mode="proactive">
+                <span class="demo-opt-title">Proactive Strategy</span>
+                <span class="demo-opt-sub">Day-1 checks · Smooth launch</span>
+              </button>
+              <button type="button" class="demo-opt-btn demo-opt-rush" data-demo-mode="reactive">
+                <span class="demo-opt-title">Reactive Rush</span>
+                <span class="demo-opt-sub">Skip checks · Late rework wall</span>
+              </button>
+            </div>
+
             <button type="button" class="corner-icon-btn" id="btn-mute" title="Toggle Sound" aria-label="Toggle Sound">
               <svg id="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
               <svg id="icon-sound-off" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>

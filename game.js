@@ -592,7 +592,10 @@
         ghostEl.innerHTML = tok.innerHTML;
         ghostEl.style.left = `${startX}px`;
         ghostEl.style.top = `${startY}px`;
-        document.body.appendChild(ghostEl);
+        (document.fullscreenElement === embedShell
+          ? embedShell
+          : document.body
+        ).appendChild(ghostEl);
 
         const onMove = (ev) => {
           if (!ghostEl) return;
@@ -651,6 +654,12 @@
         ) {
           fillSlot(selectedToken, slot);
         }
+      });
+      slot.addEventListener("demo-drop", () => {
+        const tok = buildPanel.querySelector(
+          `.dnd-token[data-type="${slot.dataset.accept}"]`,
+        );
+        fillSlot(tok, slot);
       });
     });
   }
@@ -1381,6 +1390,7 @@
   }
 
   document.getElementById("btn-play-again").addEventListener("click", () => {
+    stopDemo();
     screenResult.classList.add("hidden");
     macDock.classList.add("hidden");
     document.getElementById("menu-market").classList.add("hidden");
@@ -1388,6 +1398,460 @@
     document.getElementById("menu-active-app").textContent = "Regulatory Desk";
     screenSelect.classList.remove("hidden");
   });
+
+  /* =========================================================
+     AUTO-PLAY DEMO ENGINE (PROACTIVE STRATEGY VS REACTIVE RUSH)
+     ========================================================= */
+  const btnDemo = document.getElementById("btn-demo");
+  const demoMenu = document.getElementById("demo-menu");
+  const demoCursor = document.getElementById("demo-cursor");
+  const demoLabel = document.getElementById("demo-btn-label");
+  const iconDemoPlay = document.getElementById("icon-demo-play");
+  const iconDemoStop = document.getElementById("icon-demo-stop");
+
+  const demoState = {
+    active: false,
+    runId: 0,
+    cx: 240,
+    cy: 260,
+    activeGhost: null,
+  };
+
+  function setDemoRunningUI(running) {
+    demoState.active = running;
+    btnDemo?.classList.toggle("is-running", running);
+    iconDemoPlay?.classList.toggle("hidden", running);
+    iconDemoStop?.classList.toggle("hidden", !running);
+    if (demoLabel) demoLabel.textContent = running ? "STOP" : "DEMO";
+    if (!running) {
+      demoCursor?.classList.add("hidden");
+      demoCursor?.classList.remove("is-pressing");
+      if (demoState.activeGhost) {
+        demoState.activeGhost.remove();
+        demoState.activeGhost = null;
+      }
+    }
+  }
+
+  function stopDemo() {
+    demoState.runId += 1;
+    setDemoRunningUI(false);
+  }
+
+  btnDemo?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    if (demoState.active) {
+      stopDemo();
+      return;
+    }
+    demoMenu?.classList.toggle("hidden");
+  });
+
+  document.addEventListener("click", (e) => {
+    if (
+      demoMenu &&
+      !demoMenu.classList.contains("hidden") &&
+      !demoMenu.contains(e.target) &&
+      e.target !== btnDemo
+    ) {
+      demoMenu.classList.add("hidden");
+    }
+  });
+
+  document.querySelectorAll("[data-demo-mode]").forEach((optBtn) => {
+    optBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      sfx.init();
+      demoMenu?.classList.add("hidden");
+      startAutoDemo(optBtn.dataset.demoMode);
+    });
+  });
+
+  function checkDemoAlive(runId) {
+    if (
+      !demoState.active ||
+      demoState.runId !== runId ||
+      !embedShell.offsetParent
+    ) {
+      throw new Error("DEMO_ABORT");
+    }
+  }
+
+  function demoWait(ms, runId) {
+    return new Promise((resolve, reject) => {
+      const start = performance.now();
+      const tick = (now) => {
+        try {
+          checkDemoAlive(runId);
+        } catch (err) {
+          reject(err);
+          return;
+        }
+        if (now - start >= ms) resolve();
+        else requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+  }
+
+  function waitForVisible(el, runId) {
+    return new Promise((resolve, reject) => {
+      const start = performance.now();
+      const poll = (now) => {
+        try {
+          checkDemoAlive(runId);
+        } catch (err) {
+          reject(err);
+          return;
+        }
+        if (el && !el.classList.contains("hidden")) {
+          resolve();
+        } else if (now - start > 4500) {
+          reject(new Error("DEMO_TIMEOUT"));
+        } else {
+          requestAnimationFrame(poll);
+        }
+      };
+      requestAnimationFrame(poll);
+    });
+  }
+
+  function getRelCoords(el, xRatio = 0.5, yRatio = 0.5) {
+    const shellRect = embedShell.getBoundingClientRect();
+    const r = el.getBoundingClientRect();
+    return {
+      x: r.left - shellRect.left + r.width * xRatio,
+      y: r.top - shellRect.top + r.height * yRatio,
+      clientX: r.left + r.width * xRatio,
+      clientY: r.top + r.height * yRatio,
+    };
+  }
+
+  function placeCursor(x, y) {
+    demoState.cx = x;
+    demoState.cy = y;
+    if (demoCursor) {
+      demoCursor.style.left = `${x}px`;
+      demoCursor.style.top = `${y}px`;
+    }
+  }
+
+  function moveCursorTo(targetX, targetY, durationMs, runId, onFrame) {
+    return new Promise((resolve, reject) => {
+      const startX = demoState.cx;
+      const startY = demoState.cy;
+      const start = performance.now();
+      const step = (now) => {
+        try {
+          checkDemoAlive(runId);
+        } catch (err) {
+          reject(err);
+          return;
+        }
+        const t = Math.min(1, (now - start) / Math.max(1, durationMs));
+        const ease = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+        const nx = startX + (targetX - startX) * ease;
+        const ny = startY + (targetY - startY) * ease;
+        placeCursor(nx, ny);
+        if (onFrame) onFrame(ease, nx, ny);
+        if (t >= 1) resolve();
+        else requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    });
+  }
+
+  async function moveCursorToEl(
+    el,
+    durationMs,
+    runId,
+    xRatio = 0.5,
+    yRatio = 0.5,
+  ) {
+    if (!el) return;
+    if (isIphoneMode()) {
+      const r = el.getBoundingClientRect();
+      if (r.top < 55 || r.bottom > window.innerHeight - 20) {
+        el.scrollIntoView({ block: "center", behavior: "smooth" });
+        await demoWait(220, runId);
+      }
+    }
+    const pos = getRelCoords(el, xRatio, yRatio);
+    await moveCursorTo(pos.x, pos.y, durationMs, runId);
+  }
+
+  async function demoTap(el, runId, moveMs = 380) {
+    if (!el) return;
+    await moveCursorToEl(el, moveMs, runId);
+    demoCursor?.classList.add("is-pressing");
+    await demoWait(115, runId);
+    checkDemoAlive(runId);
+    el.click();
+    await demoWait(95, runId);
+    demoCursor?.classList.remove("is-pressing");
+  }
+
+  async function demoSlide(sliderEl, targetVal, durationMs, runId) {
+    if (!sliderEl) return;
+    const startVal = Number(sliderEl.value);
+    const thumbRatio = (v) => {
+      const w = Math.max(40, sliderEl.getBoundingClientRect().width);
+      const pad = 11 / w;
+      return pad + (v / 100) * (1 - pad * 2);
+    };
+    await moveCursorToEl(sliderEl, 300, runId, thumbRatio(startVal), 0.5);
+    demoCursor?.classList.add("is-pressing");
+    await demoWait(90, runId);
+
+    const endPos = getRelCoords(sliderEl, thumbRatio(targetVal), 0.5);
+    await moveCursorTo(endPos.x, endPos.y, durationMs, runId, (ease) => {
+      const curVal = Math.round(startVal + (targetVal - startVal) * ease);
+      if (Number(sliderEl.value) !== curVal) {
+        sliderEl.value = String(curVal);
+        sliderEl.dispatchEvent(new Event("input", { bubbles: true }));
+      }
+    });
+    sliderEl.value = String(targetVal);
+    sliderEl.dispatchEvent(new Event("input", { bubbles: true }));
+    await demoWait(90, runId);
+    demoCursor?.classList.remove("is-pressing");
+  }
+
+  async function demoSolveDragDrop(runId) {
+    const tokens = [...buildPanel.querySelectorAll(".dnd-token")];
+    for (const tok of tokens) {
+      const type = tok.dataset.type;
+      const slot = buildPanel.querySelector(`.dnd-slot[data-accept="${type}"]`);
+      if (!slot) continue;
+
+      await moveCursorToEl(tok, 260, runId);
+      demoCursor?.classList.add("is-pressing");
+      await demoWait(90, runId);
+
+      const startCoords = getRelCoords(tok);
+      const endCoords = getRelCoords(slot);
+      const ghost = document.createElement("div");
+      ghost.className = "dnd-floating-ghost";
+      ghost.innerHTML = tok.innerHTML;
+      ghost.style.left = `${startCoords.clientX}px`;
+      ghost.style.top = `${startCoords.clientY}px`;
+      (document.fullscreenElement === embedShell
+        ? embedShell
+        : document.body
+      ).appendChild(ghost);
+      demoState.activeGhost = ghost;
+
+      await moveCursorTo(endCoords.x, endCoords.y, 410, runId, (ease) => {
+        const gx =
+          startCoords.clientX +
+          (endCoords.clientX - startCoords.clientX) * ease;
+        const gy =
+          startCoords.clientY +
+          (endCoords.clientY - startCoords.clientY) * ease;
+        ghost.style.left = `${gx}px`;
+        ghost.style.top = `${gy}px`;
+        if (ease > 0.55) slot.classList.add("drag-over");
+      });
+
+      slot.classList.remove("drag-over");
+      ghost.remove();
+      demoState.activeGhost = null;
+      slot.dispatchEvent(new Event("demo-drop"));
+      demoCursor?.classList.remove("is-pressing");
+      await demoWait(150, runId);
+    }
+  }
+
+  function resetToStartForDemo() {
+    clearInterval(state.reworkInterval);
+    screenTutorial.classList.add("hidden");
+    projectWindow.classList.add("hidden");
+    interruptLayer.classList.add("hidden");
+    screenRework.classList.add("hidden");
+    screenResult.classList.add("hidden");
+    macDock.classList.add("hidden");
+    document.getElementById("menu-market").classList.add("hidden");
+    document.getElementById("menu-day-wrap").classList.add("hidden");
+    document.getElementById("menu-active-app").textContent = "Regulatory Desk";
+    screenSelect.classList.remove("hidden");
+    renderCarousel();
+  }
+
+  async function startAutoDemo(mode) {
+    stopDemo();
+    const runId = ++demoState.runId;
+    resetToStartForDemo();
+    setDemoRunningUI(true);
+
+    const shellRect = embedShell.getBoundingClientRect();
+    placeCursor(shellRect.width * 0.72, shellRect.height * 0.78);
+    demoCursor?.classList.remove("hidden");
+
+    try {
+      await demoWait(260, runId);
+
+      // 1. Setup Screen: Select CH + EU & Continue
+      await demoTap(
+        document.querySelector('.market-btn[data-market="eu"]'),
+        runId,
+        380,
+      );
+      await demoWait(240, runId);
+      await demoTap(document.getElementById("btn-to-tutorial"), runId, 360);
+
+      // 2. Briefing Screen: Open Studio
+      await demoWait(480, runId);
+      await demoTap(document.getElementById("btn-start-game"), runId, 360);
+
+      // 3. Play All 5 Milestones + Incoming Regulatory Interrupts
+      for (let step = 0; step < 5; step++) {
+        await demoWait(340, runId);
+
+        if (step === 0) {
+          await demoSlide(document.getElementById("sl-a"), 67, 480, runId);
+          await demoWait(120, runId);
+          await demoSlide(document.getElementById("sl-b"), 34, 480, runId);
+        } else if (step === 1) {
+          await demoSolveDragDrop(runId);
+        } else if (step === 2) {
+          await demoSlide(document.getElementById("sl-p1"), 75, 460, runId);
+          await demoWait(120, runId);
+          await demoSlide(document.getElementById("sl-p2"), 39, 460, runId);
+        } else if (step === 3) {
+          await demoSolveDragDrop(runId);
+        } else if (step === 4) {
+          await demoSlide(document.getElementById("sl-1"), 80, 420, runId);
+          await demoWait(100, runId);
+          await demoSlide(document.getElementById("sl-2"), 26, 420, runId);
+          await demoWait(100, runId);
+          await demoSlide(document.getElementById("sl-3"), 72, 420, runId);
+        }
+
+        await waitForVisible(interruptLayer, runId);
+        await demoWait(580, runId);
+
+        if (mode === "proactive") {
+          if (step === 0) {
+            await demoTap(
+              interruptLayer.querySelector('.choice-btn[data-act="good"]'),
+              runId,
+              440,
+            );
+          } else if (step === 1) {
+            await demoTap(
+              interruptLayer.querySelector(
+                '.word-tile[data-word="clinical evidence"]',
+              ),
+              runId,
+              380,
+            );
+            await demoWait(160, runId);
+            await demoTap(
+              interruptLayer.querySelector(
+                '.word-tile[data-word="swissdamed ID"]',
+              ),
+              runId,
+              360,
+            );
+            await demoWait(200, runId);
+            await demoTap(document.getElementById("btn-send-mail"), runId, 340);
+          } else if (step === 2) {
+            await demoWait(250, runId);
+            await demoTap(
+              interruptLayer.querySelector('.choice-btn[data-path="eu_mdr"]'),
+              runId,
+              440,
+            );
+          } else if (step === 3) {
+            await demoTap(
+              interruptLayer.querySelector(
+                '.word-tile[data-word="change control"]',
+              ),
+              runId,
+              380,
+            );
+            await demoWait(160, runId);
+            await demoTap(
+              interruptLayer.querySelector(
+                '.word-tile[data-word="update logs"]',
+              ),
+              runId,
+              360,
+            );
+            await demoWait(200, runId);
+            await demoTap(document.getElementById("btn-send-mail"), runId, 340);
+          } else if (step === 4) {
+            for (const goodLabel of VENTURES[state.ventureIdx].labGood) {
+              await demoTap(
+                interruptLayer.querySelector(
+                  `.grid-cell[data-cell="${goodLabel}"]`,
+                ),
+                runId,
+                280,
+              );
+              await demoWait(90, runId);
+            }
+            await demoWait(180, runId);
+            await demoTap(
+              document.getElementById("btn-submit-grid"),
+              runId,
+              340,
+            );
+          }
+        } else {
+          // REACTIVE RUSH: Fast-skip pop-ups + take blind FDA-CH shortcut on Step 2
+          if (step === 0) {
+            await demoTap(
+              interruptLayer.querySelector('.choice-btn[data-act="skip"]'),
+              runId,
+              420,
+            );
+          } else if (step === 1) {
+            await demoTap(document.getElementById("btn-skip-mail"), runId, 420);
+          } else if (step === 2) {
+            await demoWait(240, runId);
+            await demoTap(
+              interruptLayer.querySelector('.choice-btn[data-path="fda_ch"]'),
+              runId,
+              440,
+            );
+          } else if (step === 3) {
+            await demoTap(document.getElementById("btn-skip-mail"), runId, 420);
+          } else if (step === 4) {
+            await demoTap(document.getElementById("btn-skip-grid"), runId, 420);
+          }
+        }
+      }
+
+      // 4. Reactive Rush hits the Windows-98 Backlog Wall before giving up
+      if (mode === "reactive") {
+        await waitForVisible(screenRework, runId);
+        await demoWait(680, runId);
+        const topModal = screenRework.querySelector(".w98-modal:last-child");
+        const chk = topModal?.querySelector(".w98-chk");
+        if (chk) await demoTap(chk, runId, 440);
+        await demoWait(550, runId);
+        const otherModal = screenRework.querySelector(".w98-modal:first-child");
+        if (otherModal) await moveCursorToEl(otherModal, 460, runId);
+        await demoWait(650, runId);
+        await demoTap(document.getElementById("btn-give-up"), runId, 500);
+      }
+
+      // 5. Land on Result Summary & point at Info-Zoom CTA
+      await waitForVisible(screenResult, runId);
+      await moveCursorToEl(
+        document.getElementById("btn-result-zoom"),
+        480,
+        runId,
+      );
+      await demoWait(450, runId);
+      setDemoRunningUI(false);
+    } catch (err) {
+      if (err && err.message !== "DEMO_ABORT") {
+        setDemoRunningUI(false);
+      }
+    }
+  }
 
   renderCarousel();
 })();
