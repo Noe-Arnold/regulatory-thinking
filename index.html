@@ -2,207 +2,590 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>REGULATORY VELOCITY // ETH Zurich CAS Regulatory Thinking</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ETH CAS Regulatory Thinking | Application Concept Prototype</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <canvas id="tunnel-canvas"></canvas>
+  <!-- =========================================================
+       TOP 3-STEP APPLICATION HEADER
+       ========================================================= -->
+  <header class="app-step-header">
+    <div class="step-header-inner">
+      <div class="step-brand">
+        <span class="step-brand-tag">ETH CAS RT</span>
+        <span class="step-brand-sub">Bewerbungskonzept</span>
+      </div>
 
-  <!-- MINIMAL FLIGHT HUD -->
-  <header id="hud" class="hidden">
-    <div class="hud-block hud-left">
-      <div class="hud-label" id="hud-venture">FONDUEDIGEST AI</div>
-      <div class="market-pills">
-        <span class="mpill open" id="pill-ch">CH OPEN</span>
-        <span class="mpill open" id="pill-eu">EU OPEN</span>
-      </div>
-    </div>
-
-    <div class="hud-block hud-center">
-      <div class="route-bar">
-        <div class="route-fill" id="progress-fill"></div>
-      </div>
-      <div class="sector-banner hidden" id="sector-banner">
-        <span id="sector-title">01 // RISK CLASS</span>
-        <span class="sector-progress" id="sector-progress">0 / 4</span>
-      </div>
-    </div>
-
-    <div class="hud-block hud-right">
-      <div class="metric-group">
-        <span class="hud-micro">DOSSIER</span>
-        <div class="slot-row" id="dossier-slots">
-          <span class="slot"></span><span class="slot"></span><span class="slot"></span><span class="slot"></span><span class="slot"></span>
-        </div>
-      </div>
-      <div class="metric-group">
-        <span class="hud-micro">DEBT</span>
-        <span class="debt-num" id="hud-debt">0</span>
-      </div>
-      <button type="button" class="turbo-btn" id="btn-turbo-hud" title="Fire Turbo">
-        <span class="hud-micro">TURBO</span>
-        <span class="turbo-count" id="hud-turbo">0</span>
-      </button>
-      <button type="button" class="mute-btn" id="btn-mute">SND</button>
+      <nav class="step-tabs" aria-label="Concept Steps">
+        <button type="button" class="step-tab active" data-step="1">
+          <span class="tab-num">01</span>
+          <span>Social Media Mockups</span>
+        </button>
+        <button type="button" class="step-tab" data-step="2">
+          <span class="tab-num">02</span>
+          <span>ETH Page & Game</span>
+        </button>
+        <button type="button" class="step-tab" data-step="3">
+          <span class="tab-num">03</span>
+          <span>Aufgabe 2</span>
+        </button>
+      </nav>
     </div>
   </header>
 
-  <!-- SHORT IN-TUNNEL STAMP (MAX 2-3 WORDS) -->
-  <div id="flash-stamp" class="flash-stamp hidden">SECTOR CLEAR</div>
-
-  <!-- MOBILE TOUCH CONTROLS -->
-  <div id="touch-controls" class="touch-controls hidden">
-    <button type="button" class="t-pad" id="touch-left" aria-label="Steer Left">←</button>
-    <button type="button" class="t-pad t-action" id="touch-action" aria-label="Action or Turbo">PULSE / TURBO</button>
-    <button type="button" class="t-pad" id="touch-right" aria-label="Steer Right">→</button>
-  </div>
-
-  <!-- SCREEN 1: VENTURE & MARKET SELECTION -->
-  <section id="screen-select" class="overlay-screen">
-    <div class="swiss-card">
-      <div class="card-meta">
-        <span>ETH ZURICH // D-HEST</span>
-        <span>CAS REGULATORY THINKING</span>
+  <!-- =========================================================
+       STEP 1: LINKEDIN & INSTAGRAM MOCKUPS
+       ========================================================= -->
+  <section id="view-step-1" class="step-view">
+    <div class="social-stage">
+      <div class="social-intro">
+        <span class="concept-eyebrow">AUFGABE 1 // TOP-OF-FUNNEL</span>
+        <h1>From Breaking FOPH News to the CAS Website</h1>
+        <p>
+          Two tailored social media formats pick up the 11 December 2026 Federal Council press release (US-FDA medical devices in Switzerland) and funnel both industry professionals and younger ETH talent directly to the interactive game on the CAS page.
+        </p>
       </div>
 
-      <h1 class="brand-title">REGULATORY VELOCITY</h1>
+      <div class="social-grid">
+        <!-- LINKEDIN CAROUSEL MOCKUP -->
+        <article class="social-card li-card">
+          <div class="social-card-head">
+            <div class="avatar li-avatar">ETH</div>
+            <div>
+              <strong>ETH Zurich D-HEST · CAS Regulatory Thinking</strong>
+              <span>Promoted · 12 Dec 2026 · LinkedIn PDF Carousel</span>
+            </div>
+            <span class="platform-pill li-pill">LinkedIn</span>
+          </div>
 
-      <div class="section-rule">
-        <span class="step-num">01</span>
-        <span class="step-label">SELECT VENTURE</span>
+          <p class="social-caption">
+            <strong>US-FDA cleared medical devices in Switzerland: A free pass for MedTech teams?</strong><br />
+            The Federal Council opened consultation on 11 Dec 2026. Swipe through the 4 key rules (private assessment, swissdamed, Swiss mark, and the EU re-export lock-in) and test your own launch strategy in our 2-minute interactive desktop scenario.
+          </p>
+
+          <div class="li-carousel">
+            <button type="button" class="mini-arrow" id="li-prev" aria-label="Previous slide">←</button>
+            <div class="li-slide" id="li-slide-content"></div>
+            <button type="button" class="mini-arrow" id="li-next" aria-label="Next slide">→</button>
+          </div>
+          <div class="li-slide-footer">
+            <span id="li-slide-counter">Slide 1 / 4</span>
+            <button type="button" class="funnel-cta-btn" data-goto-step="2">
+              Play on the CAS Website →
+            </button>
+          </div>
+        </article>
+
+        <!-- INSTAGRAM REEL + CAROUSEL MOCKUP -->
+        <article class="social-card ig-card">
+          <div class="social-card-head">
+            <div class="avatar ig-avatar">RT</div>
+            <div>
+              <strong>eth_regulatory_thinking</strong>
+              <span>Zurich, Switzerland · Instagram Reel + Carousel</span>
+            </div>
+            <span class="platform-pill ig-pill">Instagram</span>
+          </div>
+
+          <div class="ig-reel-frame">
+            <div class="ig-reel-top">
+              <span>REEL PREVIEW</span>
+              <span>0:12</span>
+            </div>
+            <div class="ig-reel-hook">
+              "POV: You ignored every regulatory pop-up until launch day..."
+            </div>
+            <div class="ig-reel-visual">
+              <div class="ig-mini-win">SWISS-REG-OS v3.11 // 5 BLOCKED FORMS</div>
+              <div class="ig-mini-win offset">ERROR: FDA-CH CANNOT EXPORT TO EU</div>
+            </div>
+            <div class="ig-reel-bottom">
+              <span>Gameplay footage of a fast-skip fail run</span>
+              <button type="button" class="ig-link-pill" data-goto-step="2">Link in Bio: Test Your Project →</button>
+            </div>
+          </div>
+
+          <p class="social-caption">
+            <strong>Target Group:</strong> Reaches PhDs, postdocs, and ETH spin-off founders with an organic, self-aware insider moment instead of forced trend memes.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       STEP 2: AUTHENTIC ETH IMTM PAGE MOCKUP + EMBEDDED GAME
+       ========================================================= -->
+  <section id="view-step-2" class="step-view hidden">
+    <!-- ETH ZURICH TOP BLACK META BAR -->
+    <div class="eth-topbar">
+      <div class="eth-wrap eth-topbar-inner">
+        <div class="eth-topbar-crumbs">
+          <span>ETH Zürich</span> › <span>D-HEST</span> › <strong>IMTM</strong>
+        </div>
+        <div>English</div>
+      </div>
+    </div>
+
+    <!-- ETH ZURICH WHITE HEADER & FULL NAV -->
+    <div class="eth-header">
+      <div class="eth-wrap">
+        <div class="eth-brand-row">
+          <span class="eth-logo"><strong>ETH</strong><span>zürich</span></span>
+          <div class="eth-institute">Institute for Molecular and Translational Medicine</div>
+        </div>
+        <nav class="eth-nav" aria-label="ETH Main Navigation">
+          <div class="eth-nav-links">
+            <span>Institute</span>
+            <span>Research</span>
+            <span>Teaching</span>
+            <span>Translation</span>
+            <span>Molecular Health</span>
+            <span>Events</span>
+            <span>Publications</span>
+            <span class="active">News from the Institute</span>
+          </div>
+          <span class="eth-search-icon" aria-hidden="true">🔍</span>
+        </nav>
+      </div>
+    </div>
+
+    <!-- CENTERED ETH ARTICLE -->
+    <main class="eth-article-page">
+      <div class="eth-text-col">
+        <div class="eth-breadcrumb">
+          Homepage › News from the Institute › 2026 › 12 › CAS ETH in Regulatory Thinking: Enabling Healthcare Innovation
+        </div>
+        <h1 class="eth-h1">CAS ETH in Regulatory Thinking: Enabling Healthcare Innovation</h1>
+        <p class="eth-lead">
+          Innovative healthcare technologies require new regulatory approaches. Following the Swiss Federal Council's 11 December 2026 consultation on expanding medical device supply with US-FDA cleared products, regulatory strategy is moving straight to the center of product development.
+        </p>
+        <div class="eth-meta-row">
+          <span>16.12.2026</span>
+          <span>⏱ Interactive Topic</span>
+        </div>
       </div>
 
-      <div class="carousel-box">
-        <button type="button" class="car-arrow" id="prev-venture" aria-label="Previous Venture">←</button>
-        <div class="car-content">
-          <div class="venture-badge" id="venture-tag">CLASS IIa SaMD</div>
-          <h2 class="venture-title" id="venture-name">FondueDigest AI</h2>
-          <p class="venture-copy" id="venture-desc">Smartphone mic analyzes stomach acoustics to dose clinical cheese enzymes.</p>
-          <div class="car-dots" id="venture-dots">
-            <span class="dot active"></span>
-            <span class="dot"></span>
-            <span class="dot"></span>
+      <!-- EDITORIAL NEWS + GAME BLOCK (NO META EXPLANATION INSIDE) -->
+      <section class="news-game-block" aria-label="Interactive FOPH Scenario">
+        <div class="news-block-header">
+          <div>
+            <div class="news-badges">
+              <span class="badge-live">FOPH PRESS RELEASE · 11 DEC 2026</span>
+              <span class="badge-source">INTERACTIVE SCENARIO</span>
+            </div>
+            <h2 class="news-block-title">US-FDA Medical Devices in Switzerland: How Would Your Launch Hold Up?</h2>
+            <p class="news-block-sub">
+              The Federal Council proposes recognizing US-FDA cleared devices in Switzerland, with new rules on private conformity assessment, swissdamed, Swiss marking, and EU re-export limits. Test your decisions in this 2-minute scenario.
+            </p>
           </div>
         </div>
-        <button type="button" class="car-arrow" id="next-venture" aria-label="Next Venture">→</button>
+
+        <!-- UNIFIED GAME EMBED SHELL -->
+        <div id="game-embed-shell" class="game-embed-shell">
+          <header id="mac-menubar" class="mac-menubar">
+            <div class="menu-left">
+              <span class="menu-logo">ETH</span>
+              <strong class="menu-app" id="menu-active-app">Regulatory Desk</strong>
+            </div>
+            <div class="menu-right">
+              <span class="menu-chip hidden" id="menu-market">CH ONLY</span>
+              <span class="menu-day hidden" id="menu-day-wrap">DAY <strong id="menu-day">01</strong> / 180</span>
+            </div>
+          </header>
+
+          <div id="mac-desktop" class="mac-desktop">
+            <!-- SCREEN 1: SETUP WINDOW -->
+            <section id="screen-select" class="mac-window setup-window">
+              <div class="mac-titlebar">
+                <div class="traffic-lights">
+                  <span class="tl tl-red"></span>
+                  <span class="tl tl-yellow"></span>
+                  <span class="tl tl-green"></span>
+                </div>
+                <div class="win-title">FOPH / US-FDA Scenario Setup</div>
+                <div style="width:40px;"></div>
+              </div>
+
+              <div class="setup-body">
+                <div class="setup-section-label">1. CHOOSE YOUR VENTURE</div>
+                <div class="carousel-box">
+                  <button type="button" class="car-arrow" id="prev-venture" aria-label="Previous Venture">←</button>
+                  <div class="car-content">
+                    <span class="venture-badge" id="venture-tag">CLASS IIa SaMD</span>
+                    <h3 class="venture-title" id="venture-name">FondueDigest AI</h3>
+                    <p class="venture-copy" id="venture-desc">Smartphone mic reads stomach acoustics to suggest cheese enzyme dosing.</p>
+                    <div class="car-dots" id="venture-dots">
+                      <span class="dot active"></span>
+                      <span class="dot"></span>
+                      <span class="dot"></span>
+                    </div>
+                  </div>
+                  <button type="button" class="car-arrow" id="next-venture" aria-label="Next Venture">→</button>
+                </div>
+
+                <div class="setup-section-label">2. TARGET MARKET</div>
+                <div class="market-grid">
+                  <button type="button" class="market-btn active" data-market="ch">
+                    <span class="m-code">CH</span>
+                    <span class="m-name">Swiss Market Only</span>
+                  </button>
+                  <button type="button" class="market-btn" data-market="eu">
+                    <span class="m-code">CH + EU</span>
+                    <span class="m-name">European Expansion</span>
+                  </button>
+                </div>
+
+                <button type="button" class="mac-primary-btn" id="btn-to-tutorial">Continue →</button>
+              </div>
+            </section>
+
+            <!-- SCREEN 2: BRIEFING WINDOW -->
+            <section id="screen-tutorial" class="mac-window setup-window hidden">
+              <div class="mac-titlebar">
+                <div class="traffic-lights">
+                  <span class="tl tl-red"></span>
+                  <span class="tl tl-yellow"></span>
+                  <span class="tl tl-green"></span>
+                </div>
+                <div class="win-title" id="tutorial-device-label">Desktop Briefing</div>
+                <div style="width:40px;"></div>
+              </div>
+
+              <div class="setup-body">
+                <p class="project-intro" id="tutorial-project-intro"></p>
+                <div id="tutorial-controls-box" class="controls-list"></div>
+                <div class="btn-split">
+                  <button type="button" class="mac-secondary-btn" id="btn-back-select">← Back</button>
+                  <button type="button" class="mac-primary-btn" id="btn-start-game">Open Project Studio →</button>
+                </div>
+              </div>
+            </section>
+
+            <!-- OPEN PROJECT STUDIO WINDOW -->
+            <section class="mac-window project-window hidden" id="project-window">
+              <div class="mac-titlebar">
+                <div class="traffic-lights">
+                  <span class="tl tl-red"></span>
+                  <span class="tl tl-yellow"></span>
+                  <span class="tl tl-green"></span>
+                </div>
+                <div class="win-title" id="proj-win-title">Project Studio: FondueDigest AI</div>
+                <div class="win-progress-pill" id="proj-progress-pill">MILESTONE 1 / 5</div>
+              </div>
+
+              <div class="project-layout">
+                <aside class="proj-sidebar">
+                  <div>
+                    <div class="sidebar-label">ROADMAP</div>
+                    <ul class="milestone-list" id="milestone-list"></ul>
+                  </div>
+                  <div class="sidebar-timeline">
+                    <div class="tl-meta">
+                      <span>TIMELINE</span>
+                      <span id="sidebar-day-pct">1%</span>
+                    </div>
+                    <div class="tl-track">
+                      <div class="tl-fill" id="sidebar-day-fill"></div>
+                    </div>
+                  </div>
+                </aside>
+
+                <div class="proj-main">
+                  <!-- COMPACT IOS TIMELINE STRIP (VISIBLE IN IPHONE STUDIO APP) -->
+                  <div class="ios-timeline-strip">
+                    <div class="ios-ms-steps" id="ios-ms-steps"></div>
+                    <div class="ios-tl-right">
+                      <span id="ios-tl-day">Day 01 / 180</span>
+                      <div class="ios-tl-bar"><div class="ios-tl-fill" id="ios-tl-fill"></div></div>
+                    </div>
+                  </div>
+
+                  <div class="impact-panel">
+                    <div class="impact-header">
+                      <span>LIVE PROJECT SPEC</span>
+                      <span class="impact-badge" id="impact-latest-badge">READY</span>
+                    </div>
+                    <ul class="impact-log" id="impact-log"></ul>
+                  </div>
+
+                  <div class="build-panel" id="build-panel"></div>
+                </div>
+              </div>
+            </section>
+
+            <!-- INTERRUPTING POP-UP LAYER -->
+            <div id="interrupt-layer" class="interrupt-layer hidden"></div>
+
+            <!-- SCREEN 3: RETRO BUREAUCRACY REWORK WALL -->
+            <section id="screen-rework" class="rework-overlay hidden">
+              <div class="win98-shell">
+                <div class="win98-bar">
+                  <span>SWISS-REG-OS v3.11 // UNRESOLVED COMPLIANCE BACKLOG</span>
+                  <span>[!]</span>
+                </div>
+                <div class="win98-status">
+                  <div><strong>PRE-LAUNCH QUEUE:</strong> Skipped items require manual clearance.</div>
+                  <div class="runway-box">RUNWAY: <span id="rework-cash">CHF 480,000</span></div>
+                  <div>OPEN: <span id="rework-tasks-left">0</span></div>
+                </div>
+                <div class="win98-desk" id="win98-workspace"></div>
+                <div class="win98-footer">
+                  <span class="win98-note">Clear every item or step back at any time.</span>
+                  <button type="button" class="giveup-btn" id="btn-give-up">Give Up & Rethink Strategy →</button>
+                </div>
+              </div>
+            </section>
+
+            <!-- SCREEN 4: RESULT WINDOW -->
+            <section id="screen-result" class="mac-window result-window hidden" role="dialog" aria-modal="true" aria-labelledby="res-title">
+              <div class="mac-titlebar">
+                <div class="traffic-lights">
+                  <span class="tl tl-red"></span>
+                  <span class="tl tl-yellow"></span>
+                  <span class="tl tl-green"></span>
+                </div>
+                <div class="win-title">Launch Summary</div>
+                <div style="width:40px;"></div>
+              </div>
+
+              <div class="result-body">
+                <div class="visual-outcome">
+                  <div class="outcome-icon" id="res-icon">✓</div>
+                  <div>
+                    <div class="outcome-kicker" id="res-kicker">CLEAN LAUNCH</div>
+                    <h2 class="outcome-title" id="res-title">READY FOR MARKET</h2>
+                  </div>
+                </div>
+
+                <p class="outcome-oneline" id="res-summary"></p>
+
+                <div class="visual-bars">
+                  <div class="vbar-item">
+                    <div class="vbar-label"><span>CHECKPOINTS</span><strong id="res-dossiers">5 / 5</strong></div>
+                    <div class="vbar-track"><div class="vbar-fill" id="res-dossier-bar"></div></div>
+                  </div>
+                  <div class="vbar-item">
+                    <div class="vbar-label"><span>RUNWAY LEFT</span><strong id="res-runway">CHF 480k</strong></div>
+                    <div class="vbar-track"><div class="vbar-fill vbar-cash" id="res-cash-bar"></div></div>
+                  </div>
+                </div>
+
+                <div class="cas-focus-box">
+                  <span class="cas-pill">CAS ETH IN REGULATORY THINKING</span>
+                  <h3>Build compliance into Day 1</h3>
+                  <p>Join our 45-min Online Info-Zoom on the FOPH / US-FDA pathway and upcoming cohorts.</p>
+                  <div class="cas-focus-actions">
+                    <button type="button" class="cas-cta-btn" id="btn-result-zoom">Join Online Info-Zoom →</button>
+                    <button type="button" class="cas-replay-btn" id="btn-play-again">Play Again</button>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- PURE ICON-ONLY APP DOCK -->
+            <nav class="mac-dock hidden" id="mac-dock" aria-label="App Dock">
+              <div class="dock-item open" id="dock-project" title="Project Studio">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 20h8M12 18v2"/></svg>
+                <span class="dock-dot"></span>
+              </div>
+              <div class="dock-item" id="dock-chat" title="TeamChat">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                <span class="dock-badge hidden" id="badge-chat">1</span>
+                <span class="dock-dot"></span>
+              </div>
+              <div class="dock-item" id="dock-mail" title="Mail">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                <span class="dock-badge hidden" id="badge-mail">1</span>
+                <span class="dock-dot"></span>
+              </div>
+              <div class="dock-item" id="dock-grid" title="ReguGrid">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                <span class="dock-badge hidden" id="badge-grid">1</span>
+                <span class="dock-dot"></span>
+              </div>
+            </nav>
+          </div>
+
+          <!-- SINGLE BOTTOM-RIGHT SOUND & FULLSCREEN ICON CONTROLS -->
+          <div class="shell-corner-controls">
+            <button type="button" class="corner-icon-btn" id="btn-mute" title="Toggle Sound" aria-label="Toggle Sound">
+              <svg id="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+              <svg id="icon-sound-off" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+            </button>
+            <button type="button" class="corner-icon-btn" id="btn-fullscreen" title="Toggle Fullscreen" aria-label="Toggle Fullscreen">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ONLINE INFO-ZOOM BOX DIRECTLY BELOW THE GAME (ONLY REGISTRATION LINK) -->
+      <div class="eth-text-col">
+        <div class="eth-gray-box">
+          <p>
+            <strong>Online Info-Zoom (45-Min Lunch Briefing):</strong> Learn what the December 2026 FOPH consultation on US-FDA medical devices means for your product roadmap and meet the leads of the CAS ETH in Regulatory Thinking.
+          </p>
+          <p>
+            <button type="button" class="eth-link-btn" id="btn-open-zoom-box">Register for the Online Info-Zoom →</button>
+          </p>
+        </div>
       </div>
 
-      <div class="section-rule">
-        <span class="step-num">02</span>
-        <span class="step-label">TARGET MARKET</span>
-      </div>
+      <!-- =========================================================
+           DEUTSCHE KONZEPT- & GEDANKENPROZESS-EBENE (KLAR ABGESETZT)
+           ========================================================= -->
+      <section class="concept-doc-box">
+        <div class="concept-doc-head">
+          <span class="concept-doc-badge">KONZEPT & GEDANKENPROZESS (ERKLÄREBENE)</span>
+          <h2>Kernidee & Zusammenspiel: Spiel, Info-Zoom und Social Media</h2>
+        </div>
 
-      <div class="market-grid">
-        <button type="button" class="market-btn active" data-market="ch">
-          <span class="m-code">CH</span>
-          <span class="m-name">Swiss Market Only</span>
-          <span class="m-sub">Domestic clinical rollout</span>
-        </button>
-        <button type="button" class="market-btn" data-market="eu">
-          <span class="m-code">CH + EU</span>
-          <span class="m-name">European Expansion</span>
-          <span class="m-sub">Scale across EU single market</span>
-        </button>
-      </div>
+        <div class="concept-intro-grid">
+          <div class="intro-highlight-card">
+            <span class="intro-card-kicker"> KERNSTÜCK 1 // DAS SPIEL</span>
+            <h3>Warum ein 2-Minuten-Desktop-Spiel?</h3>
+            <p>
+              Spielende entwickeln an einem virtuellen Desktop in fünf kurzen Schritten ein Healthtech-Produkt. Zwischendurch ploppen konkrete Entscheidungsfragen zur neuen BAG/FDA-Vorlage per Team-Chat, E-Mail oder Prüfmatrix auf.
+            </p>
+            <p>
+              Wer sich kurz damit befasst, schärft laufend seine Produktspezifikation und launcht reibungslos. Wer die Fenster bequem wegdrückt, landet vor dem Marktstart in einem mühsamen Formular-Stau. So wird der Leitgedanke des CAS unmittelbar erlebbar: Regulierung ab Tag 1 mitzudenken spart am Ende Zeit und Budget.
+            </p>
+          </div>
 
-      <button type="button" class="primary-btn" id="btn-to-tutorial">CONTINUE →</button>
+          <div class="intro-highlight-card">
+            <span class="intro-card-kicker">KERNSTÜCK 2 // DER ONLINE INFO-ZOOM</span>
+            <h3>Warum ein Lunch-Zoom (bei minimalem Aufwand)?</h3>
+            <p>
+              Da die Anmeldung für Januar 2027 bereits geschlossen ist, fängt ein kurzes 45-Minuten-Lunch-Briefing per Zoom das aktuelle Interesse an der BAG/FDA-Meldung auf und baut frühzeitig qualifizierte Kontakte für kommende Kohorten auf.
+            </p>
+            <p>
+              <strong>Ressourcenschonende Umsetzung:</strong> Für Programmleitung oder Dozierende entsteht kaum Zusatzaufwand. Es braucht lediglich einen kompakten 15-Minuten-Praxisimpuls zur neuen Vorlage plus offene Fragerunde ohne neue Folienschlacht. Anmelde-Setup, Einladungen, Technik, Moderation und das Nachfassen übernehme ich vollständig in der Programmkoordination.
+            </p>
+          </div>
+        </div>
+
+        <div class="concept-pillars">
+          <div class="pillar-card">
+            <h3>1. Kanalstrategie: LinkedIn & Instagram</h3>
+            <p>
+              <strong>LinkedIn</strong> adressiert Fachpersonen aus MedTech, SaMD und Klinik über ein informatives PDF-Karussell zur BAG-Medienmitteilung vom 11. Dezember 2026. Da LinkedIn keine HTML5-Spiele im Feed erlaubt, führt der letzte Slide gezielt per Direktlink auf diese Seite.
+            </p>
+            <p>
+              <strong>Instagram</strong> spricht jüngere Forschende, Doktorierende und ETH-Spin-off-Teams über ein Gameplay-Reel (Fail-Durchlauf beim Wegdrücken von Regulierungen) an. Statt kurzlebigen Trends nachzulaufen, entsteht über das Spiel ein eigener, authentischer Insider-Moment.
+            </p>
+          </div>
+
+          <div class="pillar-card">
+            <h3>2. Direkter Vorteil der Einbettung auf der CAS Seite</h3>
+            <p>
+              Weil das Spiel direkt in die bestehende ETH-Seite eingebettet ist, befindet sich die interessierte Person nach dem 2-Minuten-Durchlauf bereits <strong>am richtigen Ort ohne Medienbruch</strong>.
+            </p>
+            <p>
+              Die Anmeldung zum <strong>45-minütigen Online Info-Zoom</strong> liegt genau einen Klick entfernt. Da die Anmeldung für Januar 2027 bereits geschlossen ist, baut dieser Ablauf gezielt qualifizierte Leads für kommende Kohorten und künftige Einzelmodule auf.
+            </p>
+          </div>
+
+          <div class="pillar-card">
+            <h3>3. Modularität im Teilzeitpensum</h3>
+            <p>
+              Das Desktop-Spiel ist als wiederverwendbares Template aufgebaut. Sobald neue regulatorische Themen anstehen (z. B. EU AI Act oder Swissmedic-Updates), lassen sich neue Episoden mit geringem Aufwand direkt in diesen News-Slot einspielen, ohne externes Agenturbudget zu benötigen.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- AUTHENTIC DARK CHARCOAL ETH FOOTER -->
+    <footer class="eth-footer">
+      <div class="eth-wrap">
+        <div class="eth-footer-grid">
+          <div>
+            <h3>Search</h3>
+            <div class="footer-search-box">
+              <input type="text" placeholder="Keyword or person" aria-label="Search" />
+              <span>🔍</span>
+            </div>
+          </div>
+          <div>
+            <h3>Services</h3>
+            <ul class="footer-list">
+              <li>Student portal</li>
+              <li>Alumni association</li>
+              <li>Staffnet</li>
+              <li>Login</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Contact</h3>
+            <p class="footer-contact">
+              <strong>Prof. Dr. Bernd Wollscheid</strong><br />
+              Lecturer at the Department of Health Sciences and Technology<br />
+              Head of Inst. f. Molecular a. Translational Med. / Head of Proteomics Plattform D-HEST<br /><br />
+              HPM H 27 · +41 44 633 36 84<br />
+              Dep. Gesundheitswiss. und Technol.<br />
+              Otto-Stern-Weg 3, 8093 Zürich, Switzerland
+            </p>
+          </div>
+        </div>
+        <div class="eth-footer-bottom">
+          <strong>Departments</strong>
+          <span>© 2026 Eidgenössische Technische Hochschule Zürich (Konzept-Mockup)</span>
+        </div>
+      </div>
+    </footer>
+  </section>
+
+  <!-- =========================================================
+       STEP 3: AUFGABE 2 (PLACEHOLDER)
+       ========================================================= -->
+  <section id="view-step-3" class="step-view hidden">
+    <div class="placeholder-stage">
+      <div class="placeholder-card">
+        <span class="concept-eyebrow">SCHRITT 03 // IN VORBEREITUNG</span>
+        <h1>Aufgabe 2: Dozierenden-Abstimmung</h1>
+        <p>
+          Dieser Bereich bleibt vorerst leer und wird im nächsten Schritt mit dem Konzept zur Abstimmung der Dozierenden über Module und Durchführungen hinweg ergänzt.
+        </p>
+        <button type="button" class="mac-secondary-btn" data-goto-step="2">← Zurück zu Schritt 2</button>
+      </div>
     </div>
   </section>
 
-  <!-- SCREEN 2: ADAPTIVE DEVICE TUTORIAL -->
-  <section id="screen-tutorial" class="overlay-screen hidden">
-    <div class="swiss-card">
-      <div class="card-meta">
-        <span id="tutorial-device-label">DESKTOP CONTROLS</span>
-        <span>BRIEFING</span>
+  <!-- ONLINE INFO-ZOOM REGISTRATION MOCKUP MODAL -->
+  <div id="zoom-modal" class="zoom-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="zoom-modal-title">
+    <div class="zoom-modal-card">
+      <div class="zoom-modal-head">
+        <span class="zoom-kicker">ONLINE INFO-ZOOM // MOCKUP FORM</span>
+        <button type="button" class="zoom-close-btn" id="btn-close-zoom" aria-label="Close">×</button>
       </div>
-
-      <h2 class="brief-title">HOW TO FLY</h2>
-
-      <div id="tutorial-controls-box" class="controls-list">
-        <!-- Populated automatically for Desktop OR Mobile -->
+      <div id="zoom-form-view">
+        <h2 id="zoom-modal-title">Register for the Online Lunch Briefing</h2>
+        <p class="zoom-sub">45-minute live session on the FOPH / US-FDA pathway and upcoming CAS ETH in Regulatory Thinking cohorts.</p>
+        <form id="zoom-reg-form" class="zoom-form">
+          <label>Full Name <input type="text" required placeholder="Dr. Alex Meyer" /></label>
+          <label>Work Email <input type="email" required placeholder="alex.meyer@healthtech.ch" /></label>
+          <label>Preferred Session
+            <select>
+              <option>Thursday, 12:15 CET (Online via Zoom)</option>
+              <option>Tuesday, 12:15 CET (Online via Zoom)</option>
+            </select>
+          </label>
+          <button type="submit" class="eth-submit-btn">Confirm Registration (Mockup)</button>
+        </form>
       </div>
-
-      <div class="mode-preview-grid">
-        <div class="mode-cell mode-engage">
-          <span class="mode-tag">CENTER PORTAL</span>
-          <strong>Enter Regulation</strong>
-          <p>Solve fast blueprint tasks inside the tunnel to upgrade speed and earn Turbo.</p>
-        </div>
-        <div class="mode-cell mode-skip">
-          <span class="mode-tag">CURVED WALLS</span>
-          <strong>Skip For Later</strong>
-          <p>Steer up the side walls to bypass now and pile up unpaid compliance debt.</p>
-        </div>
-      </div>
-
-      <div class="btn-split">
-        <button type="button" class="secondary-btn" id="btn-back-select">← BACK</button>
-        <button type="button" class="primary-btn" id="btn-start-run">LAUNCH RUN →</button>
+      <div id="zoom-confirm-view" class="zoom-confirm hidden">
+        <div class="confirm-badge">REGISTRATION CONFIRMED (MOCKUP)</div>
+        <h3>Thank you for testing the Info-Zoom form</h3>
+        <p>In the live version, this sends an automatic calendar invite and Zoom link. No data was stored in this prototype.</p>
+        <button type="button" class="eth-outline-dark" id="btn-done-zoom">Back to Page</button>
       </div>
     </div>
-  </section>
-
-  <!-- SCREEN 3: RETRO BUREAUCRACY REWORK WALL -->
-  <section id="screen-rework" class="overlay-screen rework-bg hidden">
-    <div class="win98-shell">
-      <div class="win98-bar">
-        <span>SWISS-REG-OS v3.11 // PRE-MARKET AUDIT BLOCK</span>
-        <span>[X]</span>
-      </div>
-      <div class="win98-status">
-        <div><strong>LAUNCH FROZEN:</strong> Unresolved regulatory debt detected.</div>
-        <div class="runway-box">RUNWAY: <span id="rework-cash">CHF 480,000</span></div>
-        <div>FORMS LEFT: <span id="rework-tasks-left">0</span></div>
-      </div>
-      <div class="win98-desk" id="win98-workspace"></div>
-      <div class="win98-footer">
-        <span class="win98-note">Complete every backlog form before cash hits zero, or step back.</span>
-        <button type="button" class="giveup-btn" id="btn-give-up">GIVE UP & RETHINK STRATEGY →</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- SCREEN 4: SWISS TYPOGRAPHIC RESULT CARD -->
-  <section id="screen-result" class="overlay-screen hidden">
-    <div class="swiss-card result-card">
-      <div class="card-meta">
-        <span id="res-kicker">RUN COMPLETE</span>
-        <span id="res-venture-meta">FONDUEDIGEST AI</span>
-      </div>
-
-      <h2 class="result-title" id="res-title">PROACTIVE ARCHITECT</h2>
-      <p class="result-copy" id="res-summary"></p>
-
-      <div class="stats-grid">
-        <div class="stat-cell">
-          <span class="stat-label">WORKING DOSSIERS</span>
-          <strong class="stat-val" id="res-dossiers">5 / 5</strong>
-        </div>
-        <div class="stat-cell">
-          <span class="stat-label">MARKET ACCESS</span>
-          <strong class="stat-val" id="res-markets">CH + EU</strong>
-        </div>
-        <div class="stat-cell">
-          <span class="stat-label">RUNWAY LEFT</span>
-          <strong class="stat-val" id="res-runway">CHF 480k</strong>
-        </div>
-      </div>
-
-      <div class="cas-callout">
-        <div class="cas-header">CAS ETH IN REGULATORY THINKING</div>
-        <p class="cas-copy">Build regulatory logic into your product architecture from Day 1 across five hands-on modules. Join our next 45-minute Online Lunch Briefing on the new FOPH / FDA pathway.</p>
-        <div class="cas-links">
-          <a href="https://hest.ethz.ch" target="_blank" rel="noopener noreferrer" class="primary-btn link-btn">EXPLORE CAS & LUNCH BRIEFING →</a>
-          <button type="button" class="secondary-btn" id="btn-play-again">PLAY AGAIN</button>
-        </div>
-      </div>
-    </div>
-  </section>
+  </div>
 
   <script src="game.js"></script>
 </body>
