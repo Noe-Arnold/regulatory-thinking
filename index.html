@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>REGULATORY VELOCITY // ETH Zurich CAS Regulatory Thinking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="tunnel-canvas"></canvas>
+
+  <!-- MINIMAL FLIGHT HUD -->
+  <header id="hud" class="hidden">
+    <div class="hud-block hud-left">
+      <div class="hud-label" id="hud-venture">FONDUEDIGEST AI</div>
+      <div class="market-pills">
+        <span class="mpill open" id="pill-ch">CH OPEN</span>
+        <span class="mpill open" id="pill-eu">EU OPEN</span>
+      </div>
+    </div>
+
+    <div class="hud-block hud-center">
+      <div class="route-bar">
+        <div class="route-fill" id="progress-fill"></div>
+      </div>
+      <div class="sector-banner hidden" id="sector-banner">
+        <span id="sector-title">01 // RISK CLASS</span>
+        <span class="sector-progress" id="sector-progress">0 / 4</span>
+      </div>
+    </div>
+
+    <div class="hud-block hud-right">
+      <div class="metric-group">
+        <span class="hud-micro">DOSSIER</span>
+        <div class="slot-row" id="dossier-slots">
+          <span class="slot"></span><span class="slot"></span><span class="slot"></span><span class="slot"></span><span class="slot"></span>
+        </div>
+      </div>
+      <div class="metric-group">
+        <span class="hud-micro">DEBT</span>
+        <span class="debt-num" id="hud-debt">0</span>
+      </div>
+      <button type="button" class="turbo-btn" id="btn-turbo-hud" title="Fire Turbo">
+        <span class="hud-micro">TURBO</span>
+        <span class="turbo-count" id="hud-turbo">0</span>
+      </button>
+      <button type="button" class="mute-btn" id="btn-mute">SND</button>
+    </div>
+  </header>
+
+  <!-- SHORT IN-TUNNEL STAMP (MAX 2-3 WORDS) -->
+  <div id="flash-stamp" class="flash-stamp hidden">SECTOR CLEAR</div>
+
+  <!-- MOBILE TOUCH CONTROLS -->
+  <div id="touch-controls" class="touch-controls hidden">
+    <button type="button" class="t-pad" id="touch-left" aria-label="Steer Left">←</button>
+    <button type="button" class="t-pad t-action" id="touch-action" aria-label="Action or Turbo">PULSE / TURBO</button>
+    <button type="button" class="t-pad" id="touch-right" aria-label="Steer Right">→</button>
+  </div>
+
+  <!-- SCREEN 1: VENTURE & MARKET SELECTION -->
+  <section id="screen-select" class="overlay-screen">
+    <div class="swiss-card">
+      <div class="card-meta">
+        <span>ETH ZURICH // D-HEST</span>
+        <span>CAS REGULATORY THINKING</span>
+      </div>
+
+      <h1 class="brand-title">REGULATORY VELOCITY</h1>
+
+      <div class="section-rule">
+        <span class="step-num">01</span>
+        <span class="step-label">SELECT VENTURE</span>
+      </div>
+
+      <div class="carousel-box">
+        <button type="button" class="car-arrow" id="prev-venture" aria-label="Previous Venture">←</button>
+        <div class="car-content">
+          <div class="venture-badge" id="venture-tag">CLASS IIa SaMD</div>
+          <h2 class="venture-title" id="venture-name">FondueDigest AI</h2>
+          <p class="venture-copy" id="venture-desc">Smartphone mic analyzes stomach acoustics to dose clinical cheese enzymes.</p>
+          <div class="car-dots" id="venture-dots">
+            <span class="dot active"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+          </div>
+        </div>
+        <button type="button" class="car-arrow" id="next-venture" aria-label="Next Venture">→</button>
+      </div>
+
+      <div class="section-rule">
+        <span class="step-num">02</span>
+        <span class="step-label">TARGET MARKET</span>
+      </div>
+
+      <div class="market-grid">
+        <button type="button" class="market-btn active" data-market="ch">
+          <span class="m-code">CH</span>
+          <span class="m-name">Swiss Market Only</span>
+          <span class="m-sub">Domestic clinical rollout</span>
+        </button>
+        <button type="button" class="market-btn" data-market="eu">
+          <span class="m-code">CH + EU</span>
+          <span class="m-name">European Expansion</span>
+          <span class="m-sub">Scale across EU single market</span>
+        </button>
+      </div>
+
+      <button type="button" class="primary-btn" id="btn-to-tutorial">CONTINUE →</button>
+    </div>
+  </section>
+
+  <!-- SCREEN 2: ADAPTIVE DEVICE TUTORIAL -->
+  <section id="screen-tutorial" class="overlay-screen hidden">
+    <div class="swiss-card">
+      <div class="card-meta">
+        <span id="tutorial-device-label">DESKTOP CONTROLS</span>
+        <span>BRIEFING</span>
+      </div>
+
+      <h2 class="brief-title">HOW TO FLY</h2>
+
+      <div id="tutorial-controls-box" class="controls-list">
+        <!-- Populated automatically for Desktop OR Mobile -->
+      </div>
+
+      <div class="mode-preview-grid">
+        <div class="mode-cell mode-engage">
+          <span class="mode-tag">CENTER PORTAL</span>
+          <strong>Enter Regulation</strong>
+          <p>Solve fast blueprint tasks inside the tunnel to upgrade speed and earn Turbo.</p>
+        </div>
+        <div class="mode-cell mode-skip">
+          <span class="mode-tag">CURVED WALLS</span>
+          <strong>Skip For Later</strong>
+          <p>Steer up the side walls to bypass now and pile up unpaid compliance debt.</p>
+        </div>
+      </div>
+
+      <div class="btn-split">
+        <button type="button" class="secondary-btn" id="btn-back-select">← BACK</button>
+        <button type="button" class="primary-btn" id="btn-start-run">LAUNCH RUN →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN 3: RETRO BUREAUCRACY REWORK WALL -->
+  <section id="screen-rework" class="overlay-screen rework-bg hidden">
+    <div class="win98-shell">
+      <div class="win98-bar">
+        <span>SWISS-REG-OS v3.11 // PRE-MARKET AUDIT BLOCK</span>
+        <span>[X]</span>
+      </div>
+      <div class="win98-status">
+        <div><strong>LAUNCH FROZEN:</strong> Unresolved regulatory debt detected.</div>
+        <div class="runway-box">RUNWAY: <span id="rework-cash">CHF 480,000</span></div>
+        <div>FORMS LEFT: <span id="rework-tasks-left">0</span></div>
+      </div>
+      <div class="win98-desk" id="win98-workspace"></div>
+      <div class="win98-footer">
+        <span class="win98-note">Complete every backlog form before cash hits zero, or step back.</span>
+        <button type="button" class="giveup-btn" id="btn-give-up">GIVE UP & RETHINK STRATEGY →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN 4: SWISS TYPOGRAPHIC RESULT CARD -->
+  <section id="screen-result" class="overlay-screen hidden">
+    <div class="swiss-card result-card">
+      <div class="card-meta">
+        <span id="res-kicker">RUN COMPLETE</span>
+        <span id="res-venture-meta">FONDUEDIGEST AI</span>
+      </div>
+
+      <h2 class="result-title" id="res-title">PROACTIVE ARCHITECT</h2>
+      <p class="result-copy" id="res-summary"></p>
+
+      <div class="stats-grid">
+        <div class="stat-cell">
+          <span class="stat-label">WORKING DOSSIERS</span>
+          <strong class="stat-val" id="res-dossiers">5 / 5</strong>
+        </div>
+        <div class="stat-cell">
+          <span class="stat-label">MARKET ACCESS</span>
+          <strong class="stat-val" id="res-markets">CH + EU</strong>
+        </div>
+        <div class="stat-cell">
+          <span class="stat-label">RUNWAY LEFT</span>
+          <strong class="stat-val" id="res-runway">CHF 480k</strong>
+        </div>
+      </div>
+
+      <div class="cas-callout">
+        <div class="cas-header">CAS ETH IN REGULATORY THINKING</div>
+        <p class="cas-copy">Build regulatory logic into your product architecture from Day 1 across five hands-on modules. Join our next 45-minute Online Lunch Briefing on the new FOPH / FDA pathway.</p>
+        <div class="cas-links">
+          <a href="https://hest.ethz.ch" target="_blank" rel="noopener noreferrer" class="primary-btn link-btn">EXPLORE CAS & LUNCH BRIEFING →</a>
+          <button type="button" class="secondary-btn" id="btn-play-again">PLAY AGAIN</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="game.js"></script>
+</body>
+</html>
