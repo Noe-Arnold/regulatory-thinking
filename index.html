@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=2" />
+  <link rel="stylesheet" href="style.css?v=3" />
 </head>
 <body>
   <!-- =========================================================
@@ -20,98 +20,142 @@
         <span class="step-brand-sub">Bewerbungskonzept</span>
       </div>
 
-      <nav class="step-tabs" aria-label="Concept Steps">
-        <button type="button" class="step-tab active" data-step="1">
-          <span class="tab-num">01</span>
-          <span>Social Media Mockups</span>
-        </button>
-        <button type="button" class="step-tab" data-step="2">
-          <span class="tab-num">02</span>
-          <span>ETH Page & Game</span>
-        </button>
-        <button type="button" class="step-tab" data-step="3">
-          <span class="tab-num">03</span>
-          <span>Aufgabe 2</span>
-        </button>
+      <nav class="step-tabs" aria-label="Bewerbungsaufgaben">
+        <div class="tab-task-group">
+          <span class="task-group-label">Aufgabe 1</span>
+          <div class="task-group-row">
+            <button type="button" class="step-tab active" data-step="1">
+              <span class="tab-num">01</span>
+              <span>Social Media</span>
+            </button>
+            <button type="button" class="step-tab" data-step="2">
+              <span class="tab-num">02</span>
+              <span>CAS-Seite & Spiel</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="tab-task-group">
+          <span class="task-group-label">Aufgabe 2</span>
+          <div class="task-group-row">
+            <button type="button" class="step-tab" data-step="3">
+              <span class="tab-num">03</span>
+              <span>Dozierende & Module</span>
+            </button>
+          </div>
+        </div>
       </nav>
     </div>
   </header>
 
   <!-- =========================================================
-       STEP 1: LINKEDIN & INSTAGRAM MOCKUPS
+       STEP 1: LINKEDIN CAROUSEL, INSTAGRAM CAROUSEL & REEL
        ========================================================= -->
   <section id="view-step-1" class="step-view">
     <div class="social-stage">
-      <div class="social-intro">
-        <span class="concept-eyebrow">AUFGABE 1 // TOP-OF-FUNNEL</span>
-        <h1>From Breaking FOPH News to the CAS Website</h1>
-        <p>
-          Two tailored social media formats pick up the 11 December 2026 Federal Council press release (US-FDA medical devices in Switzerland) and funnel both industry professionals and younger ETH talent directly to the interactive game on the CAS page.
+      <div class="task1-intro-box">
+        <span class="concept-doc-badge">ERKLÄREBENE // EINFÜHRUNG ZU AUFGABE 1</span>
+        <h1>Von der aktuellen BAG-Medienmitteilung direkt auf die CAS-Webseite</h1>
+        <p class="task1-intro-lead">
+          Die BAG-Medienmitteilung vom 11. Dezember 2026 (Öffnung für US-FDA-zugelassene Medizinprodukte) wirft bei Healthtech-, SaMD- und Klinik-Teams sofort strategische Fragen auf. Da das Anmeldefenster für den CAS-Start im Januar 2027 bereits geschlossen ist, nutzt dieser Vorschlag die aktuelle Debatte gezielt zur <strong>langfristigen Positionierung und Lead-Generierung für kommende Durchführungen</strong>:
         </p>
+
+        <div class="task1-step-overview">
+          <div class="task1-step-pill">
+            <strong>01 · Social Media Einstieg (diese Seite):</strong> Drei zielgruppenspezifische Formate auf LinkedIn (Fach-Karussell) und Instagram (Praxis-Karussell + Gameplay-Reel) greifen die Meldung auf und führen per Link direkt auf die CAS-Webseite.
+          </div>
+          <div class="task1-step-pill">
+            <strong>02 · CAS-Seite & Spiel (nächster Tab):</strong> Direkt auf der ETH-Newsseite macht ein eingebettetes 2-Minuten-Spiel den Wert früher Regulatorik-Planung erlebbar und leitet ohne Medienbruch zu einem kurzen Online Info-Zoom über.
+          </div>
+        </div>
+
+        <div class="mockup-disclaimer">
+          <strong>Einordnung der Mockups:</strong> Sämtliche Beiträge, Karussell-Slides und Spielinhalte sind auf Englisch (analog zur Unterrichtssprache des CAS) als funktionale Mockups ausgearbeitet, um das Prinzip und das Zusammenspiel der Formate greifbar zu zeigen. Da die regulatorischen Feinheiten im Detail mein aktuelles Fachwissen übersteigen, sind die Fachtexte als Entwürfe gedacht, die vor einer Veröffentlichung gemeinsam mit Programmleitung und Dozierenden inhaltlich geprüft und überarbeitet werden.
+        </div>
       </div>
 
       <div class="social-grid">
-        <!-- LINKEDIN CAROUSEL MOCKUP -->
+        <!-- 1. LINKEDIN PDF CAROUSEL -->
         <article class="social-card li-card">
           <div class="social-card-head">
             <div class="avatar li-avatar">ETH</div>
             <div>
               <strong>ETH Zurich D-HEST · CAS Regulatory Thinking</strong>
-              <span>Promoted · 12 Dec 2026 · LinkedIn PDF Carousel</span>
+              <span>12 Dec 2026 · LinkedIn PDF Carousel</span>
             </div>
             <span class="platform-pill li-pill">LinkedIn</span>
           </div>
 
           <p class="social-caption">
-            <strong>US-FDA cleared medical devices in Switzerland: A free pass for MedTech teams?</strong><br />
-            The Federal Council opened consultation on 11 Dec 2026. Swipe through the 4 key rules (private assessment, swissdamed, Swiss mark, and the EU re-export lock-in) and test your own launch strategy in our 2-minute interactive desktop scenario.
+            <strong>US-FDA devices in Switzerland: Shortcut or strategic lock-in?</strong><br />
+            Four architectural takeaways from the 11 Dec 2026 FOPH consultation for MedTech, SaMD, and clinical leaders.
           </p>
 
-          <div class="li-carousel">
-            <button type="button" class="mini-arrow" id="li-prev" aria-label="Previous slide">←</button>
-            <div class="li-slide" id="li-slide-content"></div>
-            <button type="button" class="mini-arrow" id="li-next" aria-label="Next slide">→</button>
+          <div class="post-carousel-viewer" id="li-viewer">
+            <button type="button" class="carousel-nav-btn prev" id="li-prev" aria-label="Previous LinkedIn slide">‹</button>
+            <div class="carousel-stage" id="li-slide-content"></div>
+            <button type="button" class="carousel-nav-btn next" id="li-next" aria-label="Next LinkedIn slide">›</button>
           </div>
+
           <div class="li-slide-footer">
-            <span id="li-slide-counter">Slide 1 / 4</span>
+            <span id="li-slide-counter">Slide 1 / 5</span>
             <button type="button" class="funnel-cta-btn" data-goto-step="2">
               Play on the CAS Website →
             </button>
           </div>
         </article>
 
-        <!-- INSTAGRAM REEL + CAROUSEL MOCKUP -->
+        <!-- 2. INSTAGRAM FEED CAROUSEL -->
+        <article class="social-card ig-post-card">
+          <div class="social-card-head">
+            <div class="avatar ig-avatar">RT</div>
+            <div>
+              <strong>eth_regulatory_thinking</strong>
+              <span>Zurich, Switzerland · Post Carousel</span>
+            </div>
+            <span class="platform-pill ig-pill">IG Post</span>
+          </div>
+
+          <div class="post-carousel-viewer dark-viewer" id="ig-viewer">
+            <button type="button" class="carousel-nav-btn prev" id="ig-prev" aria-label="Previous Instagram slide">‹</button>
+            <div class="carousel-stage" id="ig-slide-content"></div>
+            <button type="button" class="carousel-nav-btn next" id="ig-next" aria-label="Next Instagram slide">›</button>
+          </div>
+
+          <p class="social-caption ig-post-caption">
+            <strong>eth_regulatory_thinking</strong> 3 sentences heard in HealthTech labs right before a 12-month delay. Swipe through & test your project via the link in bio.
+          </p>
+
+          <div class="li-slide-footer">
+            <span id="ig-slide-counter">Slide 1 / 5</span>
+            <button type="button" class="ig-link-pill" data-goto-step="2">
+              Link in Bio: Play Game →
+            </button>
+          </div>
+        </article>
+
+        <!-- 3. INSTAGRAM GAMEPLAY REEL (reel.mp4) -->
         <article class="social-card ig-card">
           <div class="social-card-head">
             <div class="avatar ig-avatar">RT</div>
             <div>
               <strong>eth_regulatory_thinking</strong>
-              <span>Zurich, Switzerland · Instagram Reel + Carousel</span>
+              <span>Gameplay Footage · Reel</span>
             </div>
-            <span class="platform-pill ig-pill">Instagram</span>
+            <span class="platform-pill ig-pill">IG Reel</span>
           </div>
 
-          <div class="ig-reel-frame">
-            <div class="ig-reel-top">
-              <span>REEL PREVIEW</span>
-              <span>0:12</span>
-            </div>
-            <div class="ig-reel-hook">
-              "POV: You ignored every regulatory pop-up until launch day..."
-            </div>
-            <div class="ig-reel-visual">
-              <div class="ig-mini-win">SWISS-REG-OS v3.11 // 5 BLOCKED FORMS</div>
-              <div class="ig-mini-win offset">ERROR: FDA-CH CANNOT EXPORT TO EU</div>
-            </div>
-            <div class="ig-reel-bottom">
-              <span>Gameplay footage of a fast-skip fail run</span>
-              <button type="button" class="ig-link-pill" data-goto-step="2">Link in Bio: Test Your Project →</button>
-            </div>
+          <div class="reel-video-wrap">
+            <video class="reel-video" src="reel.mp4" controls playsinline loop preload="metadata"></video>
           </div>
 
-          <p class="social-caption">
-            <strong>Target Group:</strong> Reaches PhDs, postdocs, and ETH spin-off founders with an organic, self-aware insider moment instead of forced trend memes.
+          <p class="social-caption reel-pov-caption">
+            <strong>"POV: You ignored every regulatory pop-up until launch day..."</strong>
           </p>
+
+          <button type="button" class="ig-link-pill full-w-btn" data-goto-step="2">
+            Link in Bio: Test Your Project →
+          </button>
         </article>
       </div>
     </div>
@@ -468,24 +512,21 @@
 
         <div class="concept-intro-grid">
           <div class="intro-highlight-card">
-            <span class="intro-card-kicker"> KERNSTÜCK 1 // DAS SPIEL</span>
-            <h3>Warum ein 2-Minuten-Desktop-Spiel?</h3>
+            <span class="intro-card-kicker">KERNSTÜCK 1 // DAS SPIEL</span>
+            <h3>Aktuelle News spielerisch und modular aufgreifen</h3>
             <p>
-              Spielende entwickeln an einem virtuellen Desktop in fünf kurzen Schritten ein Healthtech-Produkt. Zwischendurch ploppen konkrete Entscheidungsfragen zur neuen BAG/FDA-Vorlage per Team-Chat, E-Mail oder Prüfmatrix auf.
+              Das kurze Spiel greift die neue BAG/FDA-Vorlage spielerisch auf und lässt Interessierte direkt erleben, wie frühes Mitdenken von Regulatorik spätere Reibung vermeidet.
             </p>
             <p>
-              Wer sich kurz damit befasst, schärft laufend seine Produktspezifikation und launcht reibungslos. Wer die Fenster bequem wegdrückt, landet vor dem Marktstart in einem mühsamen Formular-Stau. So wird der Leitgedanke des CAS unmittelbar erlebbar: Regulierung ab Tag 1 mitzudenken spart am Ende Zeit und Budget.
+              Über ein modulares Template lässt sich das Format bei künftigen News schnell für neue Themen anpassen und wiederverwenden.
             </p>
           </div>
 
           <div class="intro-highlight-card">
             <span class="intro-card-kicker">KERNSTÜCK 2 // DER ONLINE INFO-ZOOM</span>
-            <h3>Warum ein Lunch-Zoom (bei minimalem Aufwand)?</h3>
+            <h3>Niederschwelliger Einstieg ins Thema und in den CAS</h3>
             <p>
-              Da die Anmeldung für Januar 2027 bereits geschlossen ist, fängt ein kurzes 45-Minuten-Lunch-Briefing per Zoom das aktuelle Interesse an der BAG/FDA-Meldung auf und baut frühzeitig qualifizierte Kontakte für kommende Kohorten auf.
-            </p>
-            <p>
-              <strong>Ressourcenschonende Umsetzung:</strong> Für Programmleitung oder Dozierende entsteht kaum Zusatzaufwand. Es braucht lediglich einen kompakten 15-Minuten-Praxisimpuls zur neuen Vorlage plus offene Fragerunde ohne neue Folienschlacht. Anmelde-Setup, Einladungen, Technik, Moderation und das Nachfassen übernehme ich vollständig in der Programmkoordination.
+              Der Online Info-Zoom bietet einen unkomplizierten Rahmen, um aktuelle regulatorische Änderungen kurz einzuordnen und den CAS ETH in Regulatory Thinking für kommende Durchführungen knapp vorzustellen.
             </p>
           </div>
         </div>
@@ -567,7 +608,63 @@
   <section id="view-step-3" class="step-view hidden">
     <div class="placeholder-stage">
       <div class="placeholder-card">
-        <span class="concept-eyebrow">SCHRITT 03 // IN VORBEREITUNG</span>
+        <span class="concept-eyebrow"><!-- =========================================================
+       STEP 3: AUFGABE 2 (GROBENTWURF DOZIERENDEN-ABSTIMMUNG)
+       ========================================================= -->
+  <section id="view-step-3" class="step-view hidden">
+    <div class="task2-stage">
+      <div class="task2-intro-box">
+        <span class="concept-doc-badge">AUFGABE 2 // GROBENTWURF</span>
+        <h1>Dozierenden-Abstimmung über Module und Durchführungen hinweg</h1>
+        <p class="task1-intro-lead">
+          Dozierende aus Praxis, Industrie und Klinik haben wenig Zeit. Ziel des Vorgehens ist daher eine klare inhaltliche Verzahnung bei schlankem Sitzungsaufwand, damit die fünf Module aufeinander aufbauen und Erfahrungen aus jeder Durchführung gezielt in die nächste fliessen.
+        </p>
+      </div>
+
+      <div class="task2-grid">
+        <article class="task2-card">
+          <span class="intro-card-kicker">HORIZONTAL // ÜBER MODULE HINWEG</span>
+          <h2>Gemeinsamer roter Faden im laufenden CAS</h2>
+          <ul class="task2-list">
+            <li><strong>Einseitige Red-Thread-Matrix:</strong> Zeigt kompakt, welches Modul welche Begriffe einführt und wie die fünf Working Dossiers bis zur Oral Defence ineinander greifen.</li>
+            <li><strong>Transparenter Faculty-Bereich auf Moodle:</strong> Ein zentraler Ort für aktuelle Modulunterlagen, Schwerpunkte der Nachbarmodule und offene Fragen ohne lange Mailketten.</li>
+            <li><strong>Kurzes Kick-off vor Kursstart:</strong> Ein straffes 60-Minuten-Treffen aller Dozierenden zum Abgleich von Erwartungen, Begriffen und Übergaben.</li>
+            <li><strong>Kompakte Handover-Memos:</strong> Nach jedem dreitägigen Workshop schickt die Programmkoordination fünf knappe Stichpunkte an die Dozierenden des Folgemoduls.</li>
+          </ul>
+        </article>
+
+        <article class="task2-card">
+          <span class="intro-card-kicker">VERTIKAL // ÜBER DURCHFÜHRUNGEN HINWEG</span>
+          <h2>Lernkurve von Kohorte zu Kohorte sichern</h2>
+          <ul class="task2-list">
+            <li><strong>Lebendiges Module Playbook und Change-Log:</strong> Pro Modul wird laufend festgehalten, was gut gegriffen hat, wo Zeit knapp war und was angepasst werden soll.</li>
+            <li><strong>Kurzes Feedback nach jedem Workshop:</strong> Ein fünfminütiger Impuls direkt im Anschluss an den Praxisteil hält Eindrücke frisch fest.</li>
+            <li><strong>Auswertung der Oral Defence in Modul 5:</strong> Dort zeigt sich am ehrlichsten, ob Übergänge zwischen Modulen und Dossiers für Teilnehmende klar waren.</li>
+            <li><strong>Laufender Regulatory-Update-Radar und Jahres-Review:</strong> Neue Entwicklungen (wie BAG/FDA oder AI Act) werden gesammelt und in einem kompakten jährlichen Review ins Programm eingepflegt.</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="task2-process-box">
+        <span class="intro-card-kicker">VORGEHEN IN DER UMSETZUNG</span>
+        <h2>Schrittweises Aufsetzen in der Programmkoordination</h2>
+        <div class="task2-steps-row">
+          <div class="task2-step-chip">
+            <strong>1. Bestandsaufnahme</strong>
+            <span>Bestehende Modulziele, Dossiers und Dozierenden-Slots sichten und in der Red-Thread-Matrix abbilden.</span>
+          </div>
+          <div class="task2-step-chip">
+            <strong>2. Schlanker Sync</strong>
+            <span>60-Minuten-Kick-off durchführen, Moodle-Bereich einrichten und nach jedem Block kurze Handover-Memos teilen.</span>
+          </div>
+          <div class="task2-step-chip">
+            <strong>3. Nachschärfen</strong>
+            <span>Feedback und Oral-Defence-Beobachtungen im Change-Log bündeln und jährlich gesammelt auswerten.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section></span>
         <h1>Aufgabe 2: Dozierenden-Abstimmung</h1>
         <p>
           Dieser Bereich bleibt vorerst leer und wird im nächsten Schritt mit dem Konzept zur Abstimmung der Dozierenden über Module und Durchführungen hinweg ergänzt.
@@ -608,6 +705,6 @@
     </div>
   </div>
 
-  <script src="game.js?v=2"></script>
+  <script src="game.js?v=3"></script>
 </body>
 </html>

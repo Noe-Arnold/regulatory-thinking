@@ -31,55 +31,173 @@
     );
   });
 
-  /* LINKEDIN PDF SLIDES */
+  /* =========================================================
+     LINKEDIN & INSTAGRAM CAROUSELS (AUTO-LOADS PNGS OR FALLBACK)
+     ========================================================= */
   const LI_SLIDES = [
     {
-      tag: "SLIDE 1 // BREAKING NEWS",
-      title: "US-FDA Devices in Switzerland",
-      body: "On 11 Dec 2026, the Swiss Federal Council opened consultation to expand medical device supply with US-FDA cleared products.",
+      tag: "FOPH CONSULTATION · 11 DEC 2026",
+      title: "US-FDA Devices in Switzerland: Shortcut or Strategic Lock-In?",
+      quote: "",
+      body: "The Swiss Federal Council opened consultation to allow US-FDA cleared medical devices in Switzerland.\n\nFour architectural rules every MedTech and SaMD team should evaluate early.",
+      cta: "Swipe through the 4 key rules →",
     },
     {
-      tag: "SLIDE 2 // KEY CONDITIONS",
-      title: "No Blind Free Pass",
-      body: "Higher-risk classes still require private conformity assessment, mandatory swissdamed registration, and a Swiss conformity mark.",
+      tag: "01 // ENTRY CONDITIONS",
+      title: "FDA Clearance Still Requires Swiss Onboarding",
+      quote: "US-FDA approval does not mean instant plug-and-play access.",
+      body: "• Private conformity assessment body review for higher-risk classes\n• Mandatory registration in Swissmedic's swissdamed\n• Dedicated Swiss conformity mark (replaces CE)",
+      cta: "Next: Cross-border scaling →",
     },
     {
-      tag: "SLIDE 3 // STRATEGIC LOCK-IN",
-      title: "Strict Swiss Market Restriction",
-      body: "Products approved via the US-FDA to Switzerland pathway cannot be re-exported into the EU single market.",
+      tag: "02 // MARKET ARCHITECTURE",
+      title: "The Border Rule: Strictly Switzerland Only",
+      quote: "Zero EU passporting on the US-FDA to Switzerland pathway.",
+      body: "Products entering via US-FDA clearance carry a strict domestic market restriction and cannot be re-exported into the EU.",
+      cta: "Next: Engineering impact →",
     },
     {
-      tag: "SLIDE 4 // INTERACTIVE SELF-TEST",
-      title: "Would Your Project Survive Launch Day?",
-      body: "Play our 2-minute Regulatory Desk scenario directly on the ETH CAS page and join our 45-min Online Info-Zoom.",
+      tag: "03 // DAY-1 SYSTEM DESIGN",
+      title: "Treat Regulation as Product Architecture",
+      quote: "",
+      body: "Choosing between FDA-CH and Dual EU-MDR shapes your foundation from Day 1:\n• Clinical validation scope\n• Post-market AI change control\n• Technical documentation & QMS",
+      cta: "Next: Test your roadmap →",
+    },
+    {
+      tag: "CAS ETH IN REGULATORY THINKING",
+      title: "Stress-Test Your Launch Strategy in 2 Minutes",
+      quote: "Upcoming 45-Min Online Info-Zoom (Lunch Briefing)",
+      body: "Play our interactive FOPH / US-FDA desktop scenario on the ETH CAS page and join our live Online Info-Zoom for upcoming cohorts.",
+      cta: "Link in Post · Play Scenario & Join Info-Zoom →",
     },
   ];
 
-  let liIdx = 0;
-  const liContent = document.getElementById("li-slide-content");
-  const liCounter = document.getElementById("li-slide-counter");
+  const IG_SLIDES = [
+    {
+      tag: "HEALTHTECH SPIN-OFF REALITY",
+      title: "3 Sentences That Cost MedTech Teams 12 Months.",
+      quote: "Triggered by the Dec 2026 Swiss / US-FDA device proposal.",
+      body: "Building clinical software, AI diagnostics, or hardware in the lab? Watch out for these three classic launch traps.",
+      cta: "Swipe for the 3 blind spots →",
+    },
+    {
+      tag: "TRAP 01 // THE MVP MYTH",
+      title: "Waiting Until Code Freeze to Check Compliance",
+      quote:
+        '"Let\'s finish the AI prototype first and handle regulatory right before launch."',
+      body: "One clinical claim on your website shifts your risk class, training data rules, and audit logs on Day 1.",
+      cta: "Swipe →",
+    },
+    {
+      tag: "TRAP 02 // NEW FOPH RULE",
+      title: "Assuming US-FDA to Switzerland Unlocks Europe",
+      quote:
+        '"Our US partner has FDA clearance. Let\'s launch in Zurich and ship straight to Berlin!"',
+      body: "The proposed FOPH pathway stops at the Swiss border (no EU export) and still requires swissdamed plus a Swiss mark.",
+      cta: "Swipe →",
+    },
+    {
+      tag: "TRAP 03 // THE HOTFIX MYTH",
+      title: "Pushing Clinical AI Updates Like Normal App Patches",
+      quote:
+        '"New patient data arrived, let\'s push updated model weights on Friday at 5 PM."',
+      body: "Clinical software needs structured change control and immutable update logs so improvements keep your clearance intact.",
+      cta: "Swipe →",
+    },
+    {
+      tag: "ETH ZURICH · D-HEST",
+      title: "Can Your Project Survive Launch Day?",
+      quote: "CAS ETH in Regulatory Thinking · 15 ECTS · English",
+      body: "Play our 2-minute Regulatory Desk mini-game via the link in bio and join our 45-min Online Info-Zoom for upcoming cohorts.",
+      cta: "Link in Bio · Play Game & Join Info-Zoom",
+    },
+  ];
 
-  function renderLiSlide() {
-    if (!liContent || !liCounter) return;
-    const s = LI_SLIDES[liIdx];
-    liContent.innerHTML = `
-      <span class="li-slide-tag">${s.tag}</span>
-      <h3>${s.title}</h3>
-      <p>${s.body}</p>
-    `;
-    liCounter.textContent = `Slide ${liIdx + 1} / ${LI_SLIDES.length}`;
+  function initPostCarousel({
+    prefix,
+    variant,
+    slides,
+    stageId,
+    counterId,
+    prevId,
+    nextId,
+  }) {
+    const stageEl = document.getElementById(stageId);
+    const counterEl = document.getElementById(counterId);
+    if (!stageEl || !counterEl) return;
+    let idx = 0;
+
+    function renderFallback(s) {
+      stageEl.innerHTML = `
+        <div class="slide-fallback ${variant === "ig" ? "fb-ig" : "fb-li"}">
+          <div class="fb-top">
+            <span>ETH ZURICH · D-HEST</span>
+            <span>0${idx + 1} / 0${slides.length}</span>
+          </div>
+          <div class="fb-mid">
+            <span class="fb-tag">${s.tag}</span>
+            <h3>${s.title}</h3>
+            ${s.quote ? `<div class="fb-quote">${s.quote}</div>` : ""}
+            <p>${s.body}</p>
+          </div>
+          <div class="fb-cta">${s.cta || ""}</div>
+        </div>
+      `;
+    }
+
+    function render() {
+      const s = slides[idx];
+      counterEl.textContent = `Slide ${idx + 1} / ${slides.length}`;
+      const img = document.createElement("img");
+      img.className = "carousel-slide-img";
+      img.alt = `${s.tag} - ${s.title}`;
+
+      let triedRoot = false;
+      img.onerror = () => {
+        if (!triedRoot) {
+          triedRoot = true;
+          img.src = `${prefix}-${idx + 1}.png`;
+        } else {
+          renderFallback(s);
+        }
+      };
+      img.src = `slides/${prefix}-${idx + 1}.png`;
+      stageEl.innerHTML = "";
+      stageEl.appendChild(img);
+    }
+
+    document.getElementById(prevId)?.addEventListener("click", () => {
+      idx = (idx + slides.length - 1) % slides.length;
+      render();
+    });
+
+    document.getElementById(nextId)?.addEventListener("click", () => {
+      idx = (idx + 1) % slides.length;
+      render();
+    });
+
+    render();
   }
 
-  document.getElementById("li-prev")?.addEventListener("click", () => {
-    liIdx = (liIdx + LI_SLIDES.length - 1) % LI_SLIDES.length;
-    renderLiSlide();
+  initPostCarousel({
+    prefix: "linkedin",
+    variant: "li",
+    slides: LI_SLIDES,
+    stageId: "li-slide-content",
+    counterId: "li-slide-counter",
+    prevId: "li-prev",
+    nextId: "li-next",
   });
 
-  document.getElementById("li-next")?.addEventListener("click", () => {
-    liIdx = (liIdx + 1) % LI_SLIDES.length;
-    renderLiSlide();
+  initPostCarousel({
+    prefix: "insta",
+    variant: "ig",
+    slides: IG_SLIDES,
+    stageId: "ig-slide-content",
+    counterId: "ig-slide-counter",
+    prevId: "ig-prev",
+    nextId: "ig-next",
   });
-  renderLiSlide();
 
   /* =========================================================
      PURE SVG ICON SET (NO NUMBERS OR LETTERS)

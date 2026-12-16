@@ -50,56 +50,87 @@ html, body {
 .step-brand-tag { font-family: var(--font-mono); font-size: 11px; font-weight: 800; background: var(--eth-blue); color: #ffffff; padding: 3px 8px; border-radius: 4px; }
 .step-brand-sub { font-size: 13px; font-weight: 700; color: var(--ink); }
 
-.step-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
-.step-tab { display: flex; align-items: center; gap: 7px; background: #f4f6f9; color: var(--ink-muted); border: 1px solid transparent; border-radius: 7px; padding: 7px 13px; font-size: 13px; font-weight: 600; cursor: pointer; }
-.step-tab:hover { background: #e9eef5; color: var(--ink); }
-.step-tab.active { background: var(--eth-blue); color: #ffffff; }
-.tab-num { font-family: var(--font-mono); font-size: 11px; font-weight: 700; opacity: 0.8; }
+.step-tabs { display: flex; align-items: stretch; gap: 10px; flex-wrap: wrap; }
+.tab-task-group { background: #f4f6f9; border: 1px solid var(--eth-border); border-radius: 10px; padding: 4px 6px 6px; display: flex; flex-direction: column; gap: 3px; }
+.tab-task-group:has(.step-tab.active) { background: #eef4fc; border-color: #b9d0f2; }
+.task-group-label { font-family: var(--font-mono); font-size: 9.5px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-muted); padding: 0 4px; }
+.tab-task-group:has(.step-tab.active) .task-group-label { color: var(--eth-blue); }
+.task-group-row { display: flex; align-items: stretch; gap: 6px; flex: 1; }
+
+.step-tab { display: flex; align-items: center; gap: 7px; background: #ffffff; color: var(--ink-muted); border: 1px solid #e2e8f0; border-radius: 7px; padding: 6px 12px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+.step-tab:hover { background: #f8fafc; border-color: #cbd5e1; color: var(--ink); }
+.step-tab.active { background: var(--eth-blue); border-color: var(--eth-blue); color: #ffffff; }
+.tab-num { font-family: var(--font-mono); font-size: 11px; font-weight: 700; opacity: 0.85; }
 
 /* =========================================================
-   STEP 1: SOCIAL MEDIA MOCKUPS
+   STEP 1: LINKEDIN CAROUSEL, INSTAGRAM CAROUSEL & REEL
    ========================================================= */
-.social-stage { max-width: 1060px; margin: 0 auto; padding: 36px 20px 64px; }
+.social-stage { max-width: 1180px; margin: 0 auto; padding: 34px 20px 64px; }
 .concept-eyebrow { display: inline-block; font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--eth-blue); margin-bottom: 6px; }
-.social-intro { max-width: 720px; margin-bottom: 28px; }
-.social-intro h1 { font-size: clamp(24px, 3.4vw, 34px); font-weight: 800; margin-bottom: 8px; }
-.social-intro p { font-size: 15px; color: var(--ink-muted); }
+.task1-intro-box { background: #f8fafc; border: 1.5px dashed #94a3b8; border-radius: 12px; padding: 22px 24px; margin-bottom: 26px; }
+.task1-intro-box h1 { font-size: clamp(22px, 3vw, 30px); font-weight: 800; line-height: 1.2; margin-bottom: 10px; color: var(--ink); }
+.task1-intro-lead { font-size: 14.5px; line-height: 1.55; color: #2c3444; margin-bottom: 14px; }
+.task1-step-overview { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+.task1-step-pill { background: #ffffff; border: 1px solid var(--eth-border); border-left: 3px solid var(--eth-blue); border-radius: 8px; padding: 11px 13px; font-size: 13px; line-height: 1.45; color: #334155; }
+.mockup-disclaimer { background: #eef4fc; border: 1px solid #c7daf7; border-radius: 8px; padding: 11px 14px; font-size: 12.5px; line-height: 1.48; color: #1e3a5f; }
 
-.social-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 24px; align-items: start; }
-.social-card { background: #ffffff; border: 1px solid var(--eth-border); border-radius: 12px; padding: 20px; box-shadow: 0 8px 24px rgba(17, 24, 39, 0.05); }
-.social-card-head { display: flex; align-items: center; gap: 11px; margin-bottom: 14px; }
-.social-card-head strong { display: block; font-size: 13.5px; }
-.social-card-head span { font-size: 11.5px; color: var(--ink-muted); }
+.social-grid { display: grid; grid-template-columns: 1.06fr 1.06fr 0.88fr; gap: 20px; align-items: start; }
+.social-card { background: #ffffff; border: 1px solid var(--eth-border); border-radius: 12px; padding: 18px; box-shadow: 0 8px 24px rgba(17, 24, 39, 0.05); display: flex; flex-direction: column; }
+.social-card-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.social-card-head strong { display: block; font-size: 13px; line-height: 1.25; }
+.social-card-head span { font-size: 11px; color: var(--ink-muted); }
 
 .avatar { width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 11px; font-weight: 800; color: #ffffff; flex-shrink: 0; }
 .li-avatar { background: #0a66c2; }
 .ig-avatar { background: linear-gradient(135deg, #f59e0b, #ec4899, #6366f1); }
 
-.platform-pill { margin-left: auto; font-family: var(--font-mono); font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; }
+.platform-pill { margin-left: auto; font-family: var(--font-mono); font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; flex-shrink: 0; }
 .li-pill { background: #e8f3ff; color: #0a66c2; }
 .ig-pill { background: #fdf2f8; color: #be185d; }
-.social-caption { font-size: 13.5px; line-height: 1.5; color: #2c3444; margin-bottom: 14px; }
+.social-caption { font-size: 13px; line-height: 1.48; color: #2c3444; margin-bottom: 12px; }
+.ig-post-caption { margin-top: 12px; margin-bottom: 4px; }
+.reel-pov-caption { text-align: center; background: #f8fafc; border: 1px solid var(--eth-border); border-radius: 8px; padding: 9px 11px; margin-bottom: 10px; }
 
-.li-carousel { display: grid; grid-template-columns: 34px 1fr 34px; align-items: stretch; border: 1px solid var(--eth-border); border-radius: 8px; overflow: hidden; background: #f8fafc; min-height: 210px; }
-.mini-arrow { background: #eef2f6; border: none; font-weight: 800; cursor: pointer; color: var(--ink); }
-.mini-arrow:hover { background: var(--eth-blue); color: #ffffff; }
-.li-slide { padding: 20px; display: flex; flex-direction: column; justify-content: center; gap: 8px; }
-.li-slide-tag { font-family: var(--font-mono); font-size: 10px; font-weight: 700; color: var(--eth-blue); }
-.li-slide h3 { font-size: 18px; font-weight: 800; }
-.li-slide p { font-size: 13.5px; color: var(--ink-muted); }
-.li-slide-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; font-family: var(--font-mono); font-size: 11px; color: var(--ink-muted); }
+/* 4:5 CAROUSEL VIEWER (SHOWS EXPORTED PNGS OR STYLED FALLBACK) */
+.post-carousel-viewer { position: relative; width: 100%; aspect-ratio: 4 / 5; border: 1px solid var(--eth-border); border-radius: 10px; overflow: hidden; background: #eef3fa; }
+.post-carousel-viewer.dark-viewer { background: #101521; border-color: #263042; }
+.carousel-stage { width: 100%; height: 100%; }
+.carousel-slide-img { width: 100%; height: 100%; object-fit: contain; display: block; }
 
-.funnel-cta-btn { background: var(--eth-blue); color: #ffffff; border: none; border-radius: 6px; padding: 9px 14px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+.carousel-nav-btn { position: absolute; top: 50%; transform: translateY(-50%); z-index: 5; width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(15, 23, 42, 0.16); background: rgba(255, 255, 255, 0.9); color: var(--ink); font-size: 19px; font-weight: 800; line-height: 1; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14); }
+.carousel-nav-btn:hover { background: var(--eth-blue); border-color: var(--eth-blue); color: #ffffff; }
+.carousel-nav-btn.prev { left: 8px; }
+.carousel-nav-btn.next { right: 8px; }
+
+/* STYLED FALLBACK SLIDE WHEN PNG IS NOT YET EXPORTED */
+.slide-fallback { width: 100%; height: 100%; padding: 24px 42px; display: flex; flex-direction: column; justify-content: space-between; }
+.slide-fallback.fb-li { background: linear-gradient(160deg, #e7effa 0%, #f8fafc 100%); color: #141923; border-top: 5px solid var(--eth-blue); }
+.slide-fallback.fb-ig { background: linear-gradient(160deg, #0e121a 0%, #192233 100%); color: #f8fafc; border-top: 5px solid var(--emerald); }
+.fb-top { display: flex; justify-content: space-between; align-items: center; font-family: var(--font-mono); font-size: 10px; font-weight: 700; opacity: 0.78; }
+.fb-mid { display: flex; flex-direction: column; gap: 9px; }
+.fb-tag { align-self: flex-start; font-family: var(--font-mono); font-size: 9.5px; font-weight: 800; padding: 2px 7px; border-radius: 4px; background: var(--eth-blue); color: #ffffff; }
+.fb-ig .fb-tag { background: var(--emerald); }
+.fb-mid h3 { font-size: 17px; font-weight: 800; line-height: 1.22; }
+.fb-quote { font-size: 12px; font-weight: 700; padding: 8px 10px; border-radius: 7px; background: rgba(255, 255, 255, 0.85); border-left: 3px solid var(--eth-blue); color: #1e293b; }
+.fb-ig .fb-quote { background: rgba(255, 255, 255, 0.08); border-left-color: var(--emerald); color: #f1f5f9; }
+.fb-mid p { font-size: 12px; line-height: 1.45; opacity: 0.9; white-space: pre-line; }
+.fb-cta { font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; padding-top: 8px; border-top: 1px solid rgba(148, 163, 184, 0.25); opacity: 0.85; }
+
+.li-slide-footer { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 12px; font-family: var(--font-mono); font-size: 11px; color: var(--ink-muted); }
+.funnel-cta-btn { background: var(--eth-blue); color: #ffffff; border: none; border-radius: 6px; padding: 8px 12px; font-size: 12px; font-weight: 700; cursor: pointer; }
 .funnel-cta-btn:hover { background: #16407a; }
 
-.ig-reel-frame { background: #f1f5f9; border: 1px solid var(--eth-border); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; min-height: 270px; margin-bottom: 14px; }
-.ig-reel-top { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 10px; font-weight: 700; color: var(--ink-muted); }
-.ig-reel-hook { background: #ffffff; border-radius: 8px; padding: 10px 12px; font-size: 14px; font-weight: 800; text-align: center; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06); }
-.ig-reel-visual { display: flex; flex-direction: column; gap: 6px; }
-.ig-mini-win { background: #d4d0c8; border: 2px outset #ffffff; padding: 7px 10px; font-family: Tahoma, Arial, sans-serif; font-size: 11px; font-weight: 700; color: #800000; }
-.ig-mini-win.offset { margin-left: 16px; }
-.ig-reel-bottom { display: flex; flex-direction: column; gap: 8px; font-size: 11.5px; color: var(--ink-muted); }
-.ig-link-pill { background: var(--ink); color: #ffffff; border: none; border-radius: 6px; padding: 9px 12px; font-size: 12px; font-weight: 700; cursor: pointer; }
+/* REAL 9:16 REEL VIDEO PLAYER */
+.reel-video-wrap { position: relative; width: 100%; aspect-ratio: 9 / 16; border-radius: 10px; overflow: hidden; background: #0b0f19; border: 1px solid var(--eth-border); margin-bottom: 12px; }
+.reel-video { width: 100%; height: 100%; object-fit: contain; display: block; background: #0b0f19; }
+
+.ig-link-pill { background: var(--ink); color: #ffffff; border: none; border-radius: 6px; padding: 8px 12px; font-size: 12px; font-weight: 700; cursor: pointer; }
+.ig-link-pill:hover { background: var(--eth-blue); }
+.full-w-btn { width: 100%; padding: 10px 12px; text-align: center; }
+
+@media (max-width: 1060px) and (min-width: 769px) {
+  .social-grid { grid-template-columns: 1fr 1fr; }
+}
 
 /* =========================================================
    STEP 2: AUTHENTIC ETH IMTM PAGE MOCKUP
@@ -415,9 +446,25 @@ html, body {
 .pillar-card p { font-size: 13px; color: #334155; margin-bottom: 8px; }
 .pillar-card p:last-child { margin-bottom: 0; }
 
-/* STEP 3 PLACEHOLDER */
-.placeholder-stage { max-width: 680px; margin: 60px auto; padding: 0 20px; }
-.placeholder-card { background: #f8fafc; border: 1.5px dashed #94a3b8; border-radius: 12px; padding: 32px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+/* STEP 3: AUFGABE 2 GROBENTWURF */
+.task2-stage { max-width: 1060px; margin: 0 auto; padding: 34px 20px 64px; display: flex; flex-direction: column; gap: 20px; }
+.task2-intro-box { background: #f8fafc; border: 1.5px dashed #94a3b8; border-radius: 12px; padding: 22px 24px; }
+.task2-intro-box h1 { font-size: clamp(22px, 3vw, 30px); font-weight: 800; line-height: 1.2; margin-bottom: 10px; color: var(--ink); }
+
+.task2-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.task2-card { background: #ffffff; border: 1px solid var(--eth-border); border-top: 3px solid var(--eth-blue); border-radius: 12px; padding: 20px 22px; box-shadow: 0 8px 24px rgba(17, 24, 39, 0.05); }
+.task2-card h2 { font-size: 17px; font-weight: 800; color: var(--ink); margin-bottom: 12px; }
+
+.task2-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.task2-list li { font-size: 13px; line-height: 1.48; color: #334155; padding-left: 12px; border-left: 2px solid #cbd5e1; }
+.task2-list li strong { color: var(--ink); }
+
+.task2-process-box { background: #f8fafc; border: 1px solid var(--eth-border); border-radius: 12px; padding: 20px 22px; }
+.task2-process-box h2 { font-size: 17px; font-weight: 800; color: var(--ink); margin-bottom: 14px; }
+.task2-steps-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.task2-step-chip { background: #ffffff; border: 1px solid var(--eth-border); border-radius: 9px; padding: 14px; display: flex; flex-direction: column; gap: 5px; }
+.task2-step-chip strong { font-size: 13.5px; color: var(--eth-blue); }
+.task2-step-chip span { font-size: 12.5px; line-height: 1.45; color: #334155; }
 
 /* INFO-ZOOM MODAL */
 .zoom-modal-backdrop { position: fixed; inset: 0; z-index: 1200; background: rgba(15, 23, 42, 0.55); display: flex; align-items: center; justify-content: center; padding: 20px; }
@@ -469,7 +516,7 @@ html, body {
     overflow-x: hidden;
   }
 
-  /* 1. STICKY 3-STEP HEADER (NO TEXT CLIPPING) */
+  /* 1. STICKY 3-STEP HEADER (GROUPED BY AUFGABE 1 & AUFGABE 2) */
   .step-header-inner {
     padding: 8px 12px;
     gap: 8px;
@@ -483,16 +530,26 @@ html, body {
   .step-tabs {
     width: 100%;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: 1.85fr 1fr;
     gap: 6px;
   }
 
+  .tab-task-group {
+    padding: 4px 5px 5px;
+  }
+
+  .task-group-row {
+    gap: 4px;
+  }
+
   .step-tab {
+    flex: 1;
+    min-width: 0;
     justify-content: center;
     align-items: center;
-    padding: 7px 5px;
+    padding: 6px 4px;
     font-size: 11px;
-    line-height: 1.22;
+    line-height: 1.2;
     text-align: center;
     white-space: normal;
     word-break: break-word;
@@ -507,8 +564,14 @@ html, body {
     padding: 20px 14px 44px;
   }
 
-  .social-intro {
+  .task1-intro-box {
+    padding: 16px 14px;
     margin-bottom: 18px;
+  }
+
+  .task1-step-overview {
+    grid-template-columns: 1fr;
+    gap: 8px;
   }
 
   .social-grid {
@@ -676,6 +739,8 @@ html, body {
 
   .concept-intro-grid,
   .concept-pillars,
+  .task2-grid,
+  .task2-steps-row,
   .eth-footer-grid {
     grid-template-columns: 1fr;
     gap: 14px;
