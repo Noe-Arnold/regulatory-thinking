@@ -1471,7 +1471,7 @@
     if (
       !demoState.active ||
       demoState.runId !== runId ||
-      !embedShell.offsetParent
+      embedShell.getClientRects().length === 0
     ) {
       throw new Error("DEMO_ABORT");
     }
@@ -1536,7 +1536,7 @@
     }
   }
 
-  function moveCursorTo(targetX, targetY, durationMs, runId, onFrame) {
+  function moveCursorDynamic(getTargetPos, durationMs, runId, onFrame) {
     return new Promise((resolve, reject) => {
       const startX = demoState.cx;
       const startY = demoState.cy;
@@ -1548,12 +1548,13 @@
           reject(err);
           return;
         }
+        const target = getTargetPos();
         const t = Math.min(1, (now - start) / Math.max(1, durationMs));
         const ease = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
-        const nx = startX + (targetX - startX) * ease;
-        const ny = startY + (targetY - startY) * ease;
+        const nx = startX + (target.x - startX) * ease;
+        const ny = startY + (target.y - startY) * ease;
         placeCursor(nx, ny);
-        if (onFrame) onFrame(ease, nx, ny);
+        if (onFrame) onFrame(ease, nx, ny, target);
         if (t >= 1) resolve();
         else requestAnimationFrame(step);
       };
@@ -1576,8 +1577,11 @@
         await demoWait(220, runId);
       }
     }
-    const pos = getRelCoords(el, xRatio, yRatio);
-    await moveCursorTo(pos.x, pos.y, durationMs, runId);
+    await moveCursorDynamic(
+      () => getRelCoords(el, xRatio, yRatio),
+      durationMs,
+      runId,
+    );
   }
 
   async function demoTap(el, runId, moveMs = 380) {
@@ -1603,14 +1607,18 @@
     demoCursor?.classList.add("is-pressing");
     await demoWait(90, runId);
 
-    const endPos = getRelCoords(sliderEl, thumbRatio(targetVal), 0.5);
-    await moveCursorTo(endPos.x, endPos.y, durationMs, runId, (ease) => {
-      const curVal = Math.round(startVal + (targetVal - startVal) * ease);
-      if (Number(sliderEl.value) !== curVal) {
-        sliderEl.value = String(curVal);
-        sliderEl.dispatchEvent(new Event("input", { bubbles: true }));
-      }
-    });
+    await moveCursorDynamic(
+      () => getRelCoords(sliderEl, thumbRatio(targetVal), 0.5),
+      durationMs,
+      runId,
+      (ease) => {
+        const curVal = Math.round(startVal + (targetVal - startVal) * ease);
+        if (Number(sliderEl.value) !== curVal) {
+          sliderEl.value = String(curVal);
+          sliderEl.dispatchEvent(new Event("input", { bubbles: true }));
+        }
+      },
+    );
     sliderEl.value = String(targetVal);
     sliderEl.dispatchEvent(new Event("input", { bubbles: true }));
     await demoWait(90, runId);
@@ -1629,29 +1637,26 @@
       await demoWait(90, runId);
 
       const startCoords = getRelCoords(tok);
-      const endCoords = getRelCoords(slot);
       const ghost = document.createElement("div");
       ghost.className = "dnd-floating-ghost";
+      ghost.style.position = "absolute";
+      ghost.style.zIndex = "80";
       ghost.innerHTML = tok.innerHTML;
-      ghost.style.left = `${startCoords.clientX}px`;
-      ghost.style.top = `${startCoords.clientY}px`;
-      (document.fullscreenElement === embedShell
-        ? embedShell
-        : document.body
-      ).appendChild(ghost);
+      ghost.style.left = `${startCoords.x}px`;
+      ghost.style.top = `${startCoords.y}px`;
+      embedShell.appendChild(ghost);
       demoState.activeGhost = ghost;
 
-      await moveCursorTo(endCoords.x, endCoords.y, 410, runId, (ease) => {
-        const gx =
-          startCoords.clientX +
-          (endCoords.clientX - startCoords.clientX) * ease;
-        const gy =
-          startCoords.clientY +
-          (endCoords.clientY - startCoords.clientY) * ease;
-        ghost.style.left = `${gx}px`;
-        ghost.style.top = `${gy}px`;
-        if (ease > 0.55) slot.classList.add("drag-over");
-      });
+      await moveCursorDynamic(
+        () => getRelCoords(slot),
+        410,
+        runId,
+        (ease, nx, ny) => {
+          ghost.style.left = `${nx}px`;
+          ghost.style.top = `${ny}px`;
+          if (ease > 0.55) slot.classList.add("drag-over");
+        },
+      );
 
       slot.classList.remove("drag-over");
       ghost.remove();
@@ -1847,7 +1852,7 @@
       await demoWait(450, runId);
       setDemoRunningUI(false);
     } catch (err) {
-      if (err && err.message !== "DEMO_ABORT") {
+      if (demoState.runId === runId) {
         setDemoRunningUI(false);
       }
     }
