@@ -94,8 +94,10 @@ html, body {
 /* 4:5 CAROUSEL VIEWER (SHOWS EXPORTED PNGS OR STYLED FALLBACK) */
 .post-carousel-viewer { position: relative; width: 100%; aspect-ratio: 4 / 5; border: 1px solid var(--eth-border); border-radius: 10px; overflow: hidden; background: #eef3fa; }
 .post-carousel-viewer.dark-viewer { background: #101521; border-color: #263042; }
-.carousel-stage { width: 100%; height: 100%; }
-.carousel-slide-img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.carousel-stage { width: 100%; height: 100%; overflow: hidden; }
+.carousel-track { display: flex; width: 100%; height: 100%; transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1); will-change: transform; }
+.carousel-slide-slot { flex: 0 0 100%; width: 100%; height: 100%; overflow: hidden; }
+.carousel-slide-img { width: 100%; height: 100%; object-fit: cover; display: block; user-select: none; -webkit-user-drag: none; }
 
 .carousel-nav-btn { position: absolute; top: 50%; transform: translateY(-50%); z-index: 5; width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(15, 23, 42, 0.16); background: rgba(255, 255, 255, 0.9); color: var(--ink); font-size: 19px; font-weight: 800; line-height: 1; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14); }
 .carousel-nav-btn:hover { background: var(--eth-blue); border-color: var(--eth-blue); color: #ffffff; }

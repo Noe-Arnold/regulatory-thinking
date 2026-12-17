@@ -11,14 +11,25 @@
     3: document.getElementById("view-step-3"),
   };
 
-  function switchStep(stepNum) {
+  function switchStep(stepNum, { syncUrl = true, smoothScroll = true } = {}) {
+    if (![1, 2, 3].includes(stepNum)) return;
     stepTabs.forEach((t) =>
       t.classList.toggle("active", Number(t.dataset.step) === stepNum),
     );
     Object.entries(stepViews).forEach(([k, el]) => {
       if (el) el.classList.toggle("hidden", Number(k) !== stepNum);
     });
-    window.scrollTo({ top: 0, behavior: "smooth" });
+
+    if (syncUrl) {
+      const url = new URL(window.location.href);
+      url.searchParams.set("tab", String(stepNum));
+      url.hash = `tab-${stepNum}`;
+      window.history.replaceState({ tab: stepNum }, "", url);
+    }
+
+    if (smoothScroll) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
   }
 
   stepTabs.forEach((tab) => {
@@ -30,6 +41,22 @@
       switchStep(Number(btn.dataset.gotoStep)),
     );
   });
+
+  function applyTabFromUrl() {
+    const params = new URLSearchParams(window.location.search);
+    const qTab = Number(params.get("tab") || params.get("step"));
+    const hashMatch = (window.location.hash || "").match(/([123])/);
+    const target = [1, 2, 3].includes(qTab)
+      ? qTab
+      : hashMatch
+        ? Number(hashMatch[1])
+        : 1;
+    switchStep(target, { syncUrl: true, smoothScroll: false });
+  }
+
+  applyTabFromUrl();
+  window.addEventListener("hashchange", applyTabFromUrl);
+  window.addEventListener("popstate", applyTabFromUrl);
 
   function applyTabFromUrl() {
     const params = new URLSearchParams(window.location.search);
@@ -162,56 +189,96 @@
     if (!stageEl || !counterEl) return;
     let idx = 0;
 
-    function renderFallback(s) {
-      stageEl.innerHTML = `
-        <div class="slide-fallback ${variant === "ig" ? "fb-ig" : "fb-li"}">
-          <div class="fb-top">
-            <span>ETH ZURICH · D-HEST</span>
-            <span>0${idx + 1} / 0${slides.length}</span>
-          </div>
-          <div class="fb-mid">
-            <span class="fb-tag">${s.tag}</span>
-            <h3>${s.title}</h3>
-            ${s.quote ? `<div class="fb-quote">${s.quote}</div>` : ""}
-            <p>${s.body}</p>
-          </div>
-          <div class="fb-cta">${s.cta || ""}</div>
-        </div>
-      `;
-    }
+    const track = document.createElement("div");
+    track.className = "carousel-track";
 
-    function render() {
-      const s = slides[idx];
-      counterEl.textContent = `Slide ${idx + 1} / ${slides.length}`;
+    slides.forEach((s, i) => {
+      const slot = document.createElement("div");
+      slot.className = "carousel-slide-slot";
+
       const img = document.createElement("img");
       img.className = "carousel-slide-img";
       img.alt = `${s.tag} - ${s.title}`;
+      img.decoding = "async";
+      img.loading = "eager";
 
-      let triedRoot = false;
+      let triedSlidesFolder = false;
       img.onerror = () => {
-        if (!triedRoot) {
-          triedRoot = true;
-          img.src = `${prefix}-${idx + 1}.png`;
+        if (!triedSlidesFolder) {
+          triedSlidesFolder = true;
+          img.src = `slides/${prefix}-${i + 1}.png`;
         } else {
-          renderFallback(s);
+          slot.innerHTML = `
+            <div class="slide-fallback ${variant === "ig" ? "fb-ig" : "fb-li"}">
+              <div class="fb-top">
+                <span>ETH ZURICH · D-HEST</span>
+                <span>0${i + 1} / 0${slides.length}</span>
+              </div>
+              <div class="fb-mid">
+                <span class="fb-tag">${s.tag}</span>
+                <h3>${s.title}</h3>
+                ${s.quote ? `<div class="fb-quote">${s.quote}</div>` : ""}
+                <p>${s.body}</p>
+              </div>
+              <div class="fb-cta">${s.cta || ""}</div>
+            </div>
+          `;
         }
       };
-      img.src = `slides/${prefix}-${idx + 1}.png`;
-      stageEl.innerHTML = "";
-      stageEl.appendChild(img);
+
+      // Direkt aus dem Hauptordner laden (kein unnötiger 404-Umweg über slides/)
+      img.src = `${prefix}-${i + 1}.png`;
+      slot.appendChild(img);
+      track.appendChild(slot);
+    });
+
+    stageEl.innerHTML = "";
+    stageEl.appendChild(track);
+
+    function updatePosition() {
+      counterEl.textContent = `Slide ${idx + 1} / ${slides.length}`;
+      track.style.transform = `translate3d(-${idx * 100}%, 0, 0)`;
     }
 
     document.getElementById(prevId)?.addEventListener("click", () => {
-      idx = (idx + slides.length - 1) % slides.length;
-      render();
+      idx = idx > 0 ? idx - 1 : slides.length - 1;
+      updatePosition();
     });
 
     document.getElementById(nextId)?.addEventListener("click", () => {
       idx = (idx + 1) % slides.length;
-      render();
+      updatePosition();
     });
 
-    render();
+    // Optionaler Touch-Swipe auf Mobile
+    let touchStartX = null;
+    stageEl.addEventListener(
+      "touchstart",
+      (e) => {
+        touchStartX = e.touches[0].clientX;
+      },
+      { passive: true },
+    );
+    stageEl.addEventListener(
+      "touchend",
+      (e) => {
+        if (touchStartX === null) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        touchStartX = null;
+        if (Math.abs(dx) > 40) {
+          idx =
+            dx < 0
+              ? (idx + 1) % slides.length
+              : idx > 0
+                ? idx - 1
+                : slides.length - 1;
+          updatePosition();
+        }
+      },
+      { passive: true },
+    );
+
+    updatePosition();
   }
 
   initPostCarousel({
