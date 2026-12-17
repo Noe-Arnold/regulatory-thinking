@@ -31,6 +31,24 @@
     );
   });
 
+  /* TASK 2 TEMPLATE TOGGLE (PLACEHOLDER VS. FILLED EXAMPLE) */
+  const tplRoot = document.getElementById("task2-templates-root");
+  const tplToggleBtn = document.getElementById("btn-tpl-toggle");
+  const setTplMode = (filled) => {
+    if (!tplRoot || !tplToggleBtn) return;
+    tplRoot.dataset.mode = filled ? "filled" : "placeholder";
+    tplToggleBtn.setAttribute("aria-checked", String(filled));
+  };
+  tplToggleBtn?.addEventListener("click", () => {
+    setTplMode(tplRoot?.dataset.mode !== "filled");
+  });
+  document
+    .getElementById("lbl-mode-tpl")
+    ?.addEventListener("click", () => setTplMode(false));
+  document
+    .getElementById("lbl-mode-ex")
+    ?.addEventListener("click", () => setTplMode(true));
+
   /* =========================================================
      LINKEDIN & INSTAGRAM CAROUSELS (AUTO-LOADS PNGS OR FALLBACK)
      ========================================================= */
@@ -238,11 +256,11 @@
     },
     {
       id: "yodel",
-      tag: "US-FDA IMPLANT",
+      tag: "CARDIAC IMPLANT",
       name: "YodelPulse 3000",
-      desc: "US-FDA cleared cardiac pacemaker tuned to soothing Alpine frequencies.",
+      desc: "US-FDA cleared cardiac pacemaker now planning entry into Switzerland & Europe.",
       intro:
-        "You are bringing YodelPulse 3000, a US-FDA cleared cardiac implant, to Europe.",
+        "You are launching YodelPulse 3000, a US-tested cardiac implant, across Europe.",
       dndSet1: ["heart", "chip", "shield"],
       dndSet2: ["bolt", "wave", "sensor"],
       sliderIcons: ["heart", "bolt", "shield"],
@@ -1282,7 +1300,16 @@
 
   function renderReguGridPopup() {
     const v = VENTURES[state.ventureIdx];
-    const cells = [...v.labGood, ...v.labBad];
+    const cells = [
+      v.labGood[0],
+      v.labBad[0],
+      v.labBad[1],
+      v.labGood[1],
+      v.labGood[2],
+      v.labBad[2],
+      v.labGood[3],
+      v.labBad[3],
+    ];
     const selected = new Set();
 
     interruptLayer.innerHTML = `
@@ -1383,8 +1410,16 @@
       const win = document.createElement("div");
       win.className = mobileMode ? "w98-modal w98-mobile-card" : "w98-modal";
       if (!mobileMode) {
-        win.style.left = `${4 + ((idx * 9) % 34)}%`;
-        win.style.top = `${5 + ((idx * 10) % 32)}%`;
+        const positions = [
+          [3, 5],
+          [48, 7],
+          [18, 30],
+          [53, 33],
+          [30, 16],
+        ];
+        const [lx, ty] = positions[idx % positions.length];
+        win.style.left = `${lx}%`;
+        win.style.top = `${ty}%`;
       }
 
       win.innerHTML = mobileMode
