@@ -31,6 +31,23 @@
     );
   });
 
+  function applyTabFromUrl() {
+    const params = new URLSearchParams(window.location.search);
+    const qTab = Number(params.get("tab") || params.get("step"));
+    const hashMatch = (window.location.hash || "").match(/([123])/);
+    const target = [1, 2, 3].includes(qTab)
+      ? qTab
+      : hashMatch
+        ? Number(hashMatch[1])
+        : 0;
+    if (target === 1 || target === 2 || target === 3) {
+      switchStep(target);
+    }
+  }
+
+  applyTabFromUrl();
+  window.addEventListener("hashchange", applyTabFromUrl);
+
   /* TASK 2 TEMPLATE TOGGLE (PLACEHOLDER VS. FILLED EXAMPLE) */
   const tplRoot = document.getElementById("task2-templates-root");
   const tplToggleBtn = document.getElementById("btn-tpl-toggle");
